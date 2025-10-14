@@ -1,0 +1,78 @@
+:
+#	Script to check mail addresses.
+#	Usage: vrfy address
+#	starts with sendmail on the current machine and chases the forwarding
+#	path until it either gets an address it doesn't understand,
+#	a loop, or a final delivery point.
+#
+#	Runs telnet under 'pty' to access smtp service at port 25.
+#
+#	Author: Clifford Heath, Hewlett Packard Australian Software Operation.
+
+tmp=/tmp/vrfy$$
+trap "rm -f $tmp; exit 0" 0 2 3 15
+
+localhost=`hostname`
+for who
+do
+	hostname=$localhost
+	echo "$hostname says... \c"
+	while true
+	do
+		echo "vrfy $who\nquit" |
+		pty_run telnet $hostname 25 2>/dev/null > $tmp
+
+		if grep "$hostname: Unknown host" $tmp >/dev/null
+		then
+			echo Unknown host
+			break
+		fi
+
+		if grep 550 $tmp >/dev/null
+		then
+			 sed -n 's/550 //p' < $tmp
+			 break		# Unknown user.
+		fi
+
+		response=`
+			sed -n '
+				s/\\\\/\\\\\\\\/g
+				s/^250 / /p
+			' $tmp
+		`
+
+		echo $who is$response
+
+		case x"$response" in
+		x" <"*@*">")
+			who=`
+				echo $response |
+				sed '
+					s/[^<]*<\([^>]*\).*/\1/
+					s/\(.*\)%\(.*\)@.*/\1@\2/
+				'
+			`
+			newhostname=`
+				echo $response |
+				sed 's/[^<]*<[^@]*@\([^>]*\)>/\1/'
+			`
+
+			if [ $newhostname = $hostname ]
+			then
+				break
+			fi
+
+			hostname=$newhostname
+			echo "$hostname says... \c"
+			continue		
+			;;
+		x" "*)
+			break
+			;;
+		*)
+			cat $tmp
+			break
+			;;
+		esac
+	done
+done

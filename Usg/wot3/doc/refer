@@ -1,0 +1,398 @@
+.RP
+.pl 52v
+.nr LL -.3i
+.ND
+.TL
+\fBWOT Reference Manual\fR
+.AU
+Heath C.J.
+.AU
+Green R.F.
+.AI
+Users Support Group
+.BT
+(c) Copyright 1983,1984,1985 USG
+.AB no
+This document is the reference manual for \fBWOT*\fR,
+a personal telephone and address directory.
+\fBWOT\fR is designed to be easily driven,
+and this manual is provided for completeness only.
+This manual is intended for the version of
+\fBWOT\fR which runs on the IBM*  personal computer,
+under PC/DOS*.
+\fBWOT\fR requires at least 64k of memory,
+one disk drive either single or double sided,
+and an 80 by 25 Monitor either colour or monochrome to operate.
+.sp 8
+* \fBWOT\fR is a trademark of USG.
+.br
+  IBM and PC/DOS are trademarks of I.B.M. Inc.
+.AE
+.ds CF \fBWOT REFERENCE MANUAL\fR
+.NH
+\fBWhat can WOT be used for?\fR
+.PP
+\fBWOT\fR is a computer replacement
+for a manual telephone and address book.
+It provides a mechanism to retrieve information related
+to a person or company with the utmost ease.
+.PP
+The advantage of \fBWOT\fR over a manual telephone and address system
+is the cross-referencing which allows speedy retrieval of information,
+even if very little key information is known.
+This means that only a small amount of typing
+is needed to retrieve the information required.
+.bp
+.NH
+\fBInstalling WOT\fR
+.PP
+The distribution diskette for \fBWOT\fR,
+contains these files:
+.DSC
+WOT1     EXE    34402   8-01-83   12:02a
+WOT2     EXE    32910   8-01-83   12:02a
+CONFIG   SYS       13   8-01-83   12:02a
+PHONE    DTA     2096	8-01-83   12:02a
+PHONE    LNK       54   8-01-83   12:02a
+PHONE    NDX     2040   8-01-83   12:02a
+PHONE    POC       54   8-01-83   12:02a
+PHONE    MLS      100   8-01-83   12:02a
+PHONE    SCR      791   8-01-83   12:02a
+        9 File(s)    84480 bytes free
+.DE
+There are two versions of \fBWOT\fR on the diskette.
+The file WOT1.EXE is for PC/DOS 1,
+and the file WOT2.EXE is for PC/DOS 2.
+The other files,
+PHONE.DTA,
+PHONE.LNK,
+PHONE.NDX,
+are sample data files.
+The files PHONE.POC, PHONE.MLS and PHONE.SCR
+are the sample print control files.
+The file CONFIG.SYS is a sample configuration file for use with PC/DOS 2.
+Its function is to set the size
+of the system disk cache to a reasonable value
+for fast database access.
+.PP
+The appropriate version of \fBWOT\fR should be copied
+and renamed to WOT.EXE on your master diskette,
+as convenient.
+In PC/DOS 2,
+CONFIG.SYS should also be installed on your master diskette.
+.NH
+\fBExecuting WOT\fR
+.PP
+Before executing \fBWOT\fR,
+it should be installed (See Installing \fBWOT\fR).
+.PP
+There are two ways \fBWOT\fR may be invoked;
+by typing \fBWOT\fR followed by a word to be used as a search value
+for the "Find" option documented below,
+or simply by typing \fBWOT\fR followed by a RETURN.
+.DSI
+A> \fBwot\fR
+
+     or
+
+B> \fBwot fred\fR
+.DE
+\fBWOT\fR will then display a screen
+in this format:
+.sp 2
+.DSL
+Surname      *                              Phone number
+Other names  *                                 Business :
+                                              Extension :
+Home Address :                                     Home :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Company      *                                    Phone :
+Department   :                                    Telex :
+
+Address      :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Comments     *
+             :
+             :
+
+Type in what you wish to search for followed by RETURN
+\fBSearch for ?
+Find\fR        + Next        Add          Change       Print
+Select      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+.sp 3
+.NH
+\fBWOT indexing\fR
+.PP
+\fBWOT\fR uses certain fields for retrieval of required information.
+These key fields are
+Surname,
+Other Names,
+Company,
+Suburb and the first Comment line.
+These fields are marked on the screen with an asterisk,
+rather than a colon,
+alongside the field name.
+.PP
+These fields have been chosen as key fields to help
+speed the recovery of the entry required.
+The comment line has been indexed to give an extra level of
+flexibility,
+making it possible to group together entries of common interest
+within the same database.
+.PP
+For recovery purposes the spaces within a key field are not significant,
+so it is not necessary to know if an item has been entered as
+one word or several words.
+.bp
+.NH
+\fBSelecting WOT commands\fR
+.PP
+There are several ways to invoke a command with \fBWOT\fR.
+At the bottom of the screen is a display of the available commands.
+The "current command" is highlighted.
+.PP
+Commands may be selected in three ways:
+.RS
+.IP o
+By moving the cursor with the cursor movement (arrow) keys,
+and then pressing RETURN.
+.IP o
+By typing the first character of the command name.
+The selected command is performed immediately without waiting for
+a RETURN keystroke.
+Next and previous use '+' and '-' keys.
+.IP o
+By using the function keys F1 to F10 as listed.
+.RE
+.DSC
+       FUNCTION KEY MAP
+ ___________________________ 
+|             |             |
+|  F1         |  F2         |
+|  Select     |  Find       |
+|_____________|_____________|
+|             |             |
+|  F3         |  F4         |
+|  - Previous |  + Next     |
+|_____________|_____________|
+|             |             |
+|  F5         |  F6         |
+|  Change     |  Add        |
+|_____________|_____________|
+|             |             |
+|  F7         |  F8         |
+|  Duplicate  |  Remove     |
+|_____________|_____________|
+|             |             |
+|  F9         |  F10        |
+|  Quit       |  Print      |
+|_____________|_____________|
+.DE
+.NH
+\fBWOT commands\fR
+.PP
+The commands available in \fBWOT\fR are:
+.IP \fBFind\fR 12
+\fBWOT\fR requests a search value with the message
+"Search for ?".
+Type the word or name that you wish to find
+followed by RETURN.
+It is not necessary to specify the entire name to locate
+the right information.
+\fBWOT\fR will accept any number of the leading characters of a name.
+If no characters are typed before the RETURN,
+every entry in the database is selected.
+For the purpose of searching,
+upper and lower cases are regarded as equivalent.
+The entries selected will match the search value
+on \fBat least one\fR of their key fields.
+The END key may be used to leave the "Find"
+command without doing a search.
+During normal operation, \fBWOT\fR will commence
+in the "Find" command mode to allow an immediate search.
+.IP \fBSelect\fR 12
+Search values are requested for each key field.
+All entries on file having key fields that match
+the search values supplied will be retrieved.
+If a search value is not given for a key field,
+then any data will match this field.
+Upper and lower cases are equivalent,
+as for "Find".
+The cursor up and down (arrow) keys may be used to move to
+the field where it is desired to enter a value,
+and the END key may be used to leave
+the "Select" command without doing a search.
+.IP "\fB+ Next\fR" 12
+Display the next entry that matches
+the current "Find" or "Select" search values.
+After displaying the final entry that matches,
+\fBWOT\fR will set the current command to "-\ Previous".
+.IP "\fB- Previous\fR" 12
+Display the previous entry that matches the current
+"Find" or "Select" search values.
+After displaying the first entry that matches,
+\fBWOT\fR will set the current command to "+\ Next".
+.IP \fBAdd\fR 12
+Add a new entry into the \fBWOT\fR database.
+The cursor moves from field to field accepting new data.
+Entry of data to a field is terminated by RETURN
+or by a cursor movement (arrow) key.
+The END key files the data and returns \fBWOT\fR to command mode.
+Each field is checked as it is being entered so as to accept only valid
+characters for each particular field.
+Leading spaces,
+control characters 
+and alphabetic characters in numeric fields are all disallowed.
+These characters are ignored,
+without causing an error message.
+Each field has a maximum length
+which is indicated when data entry to the field commences.
+.IP \fBChange\fR 12
+Change the currently displayed entry.
+New data can be entered simply by typing over the old data.
+Each alteration is terminated by RETURN or by
+a cursor movement (arrow) key.
+The END key files the data
+and returns \fBWOT\fR to command mode.
+A field may be cleared simply by pressing the space bar.
+.IP \fBRemove\fR 12
+Remove the currently displayed entry.
+The removed data can never be recovered,
+so use this command with discretion.
+.IP \fBDuplicate\fR 12
+This command is similar to the "Change" command
+except that it copies the information before allowing
+it to be changed.
+This allows the creation of similar entries
+without having to retype all the relevant information.
+.IP \fBPrint\fR 12
+Print all entries from the current "Find" or "Select".
+The filename extension
+for the desired print control file is requested.
+This extension is appended to the current database name
+to form the name of a print control file.
+The specified print control file is loaded and checked.
+This file controls the format in which output is produced.
+The name of the output file is requested.
+For direct printing,
+the output file "PRN" may be specified,
+however,
+expect problems if the PC/DOS 2 print spooler is active.
+If the output file specified already exists,
+\fBWOT\fR will query "Overwrite ?".
+If the response is "y" for yes,
+the existing file will be overwritten during printing.
+Any other response than "y" causes \fBWOT\fR to return to command mode.
+.IP \fBQuit\fR 12
+quit from \fBWOT\fR and return to PC/DOS.
+.NH
+\fBSelecting a WOT database\fR (PC/DOS 2)
+.PP
+\fBWOT\fR allows the maintenance of a number of separate databases
+which may represent separate categories of information,
+such as
+"personal",
+"business",
+or "sales".
+.PP
+The default \fBWOT\fR database name is "phone".
+If the \fBWOT\fR environment variable is set
+then its value is used as the database name.
+The environment variable \fBWOT\fR may be set or changed
+by using the SET command,
+from PC/DOS,
+before invoking \fBWOT\fR.
+.PP
+If the named database is not accessible from the current directory
+when \fBWOT\fR is invoked,
+\fBWOT\fR will query "Create XXX datafiles ?",
+where XXX is the database name,
+before displaying the screen.
+A reply of "y",
+will result in a new,
+empty database being created
+ready for input.
+Any other response will result in \fBWOT\fR terminating,
+with no database being created.
+There should be three files created when a new \fBWOT\fR database is made.
+These files are named
+"XXX.DTA",
+"XXX.NDX",
+"XXX.LNK",
+where "XXX" is the name of the database.
+Print control files for the new database may be copied
+and renamed
+from ones belonging to existing databases.
+.NH
+\fBUsing print control files\fR
+.PP
+The print option is used to print out selected entries
+from the database according to the format defined in a print control file.
+Print control files may be made with your normal system editor.
+.PP
+A print control file consists of a header line
+commencing with
+.DSI
+\fBFORM=\fR
+.DE
+Following this on the same line
+may be any information which aids in identifying
+the particular control file,
+but which is ignored by \fBWOT\fR.
+The header line is only used by \fBWOT\fR to confirm that
+the file selected is in fact a print control file.
+The header line is followed by one or more data lines of the format:
+.DSI
+\fBline        column      value\fR
+.DE
+The integers "line" and "column" give the co-ordinates
+at which "value" is to appear,
+starting from line 1,
+and column 1.
+The data lines \fBMUST\fR be sorted in ascending order,
+first by "line" and then by "column".
+If "value" is a number then it is assumed to be a field number,
+from the table below.
+In this case the value of the field is printed for each selected entry.
+If "value" is not a number then it is printed directly.
+The length of the form in lines is the line number of the last data line
+in the print control file.
+The "value" on any line may be blank,
+which is a way of causing blank lines to separate
+each entry printed if required.
+.PP
+Each of the fields of the database
+is numbered
+for printing purposes,
+as shown in this table:
+.DSL
+Surname      *  0                       Phone number
+Other names  *  1                          Business :  2
+                                          Extension :  3
+Home Address :  5                              Home :  4
+             :  6
+Suburb       *  7
+State        :  8                          Postcode :  9
+
+Company      *  10                            Phone :  12
+Department   :  11                            Telex :  13
+
+Address      :  14
+             :  15
+Suburb       *  16
+State        :  17                         Postcode :  18
+
+Comments     *  19
+             :  20
+             :  21
+.DE
+A look at the example print control files in the tutorial manual
+should be an aid in understanding this section.

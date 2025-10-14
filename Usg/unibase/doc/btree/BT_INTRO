@@ -1,0 +1,17 @@
+.ND
+.ds ]W (c) U.S.G. Products
+.ds ]D UNIBASE Programmers Manual
+.TH INTRO BTREE
+.SH NAME
+Btree indexing routines
+.SH DESCRIPTION
+.PP
+The BTREE package provides very fast,
+flexible,
+dynamically sorted indexing.
+The structure of key values is user defined,
+but currently the size must be 20 bytes.
+BTREE's with variable length keys should appear in the next release;
+the function calls have been designed to be compatible.
+This documentation should be read in conjunction with the
+the "db" utilities documentation.

@@ -1,0 +1,7 @@
+(A)ccept		Accept for rest of run
+(R)eplace		Enter replacement word(s).
+(D)elete		Delete word and following whitespace.
+(P)rivate		Accept word and keep in private dictionary.
+(S)ystem		Accept word and request insertion in system dictionary.
+0-9			Replace with suggestion 0-9
+Eof			Skip to end of file

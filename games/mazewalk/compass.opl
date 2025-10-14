@@ -1,0 +1,98 @@
+module compass : ouistd
+{
+	class Compass : scene(
+		Width := 15;
+		Height := 0;
+		Units := OuiUnitsPercentOfScreen;
+		AspectRatio := 30;
+		WorldCoords := { -1000, -1000, 1000, 1000 };
+		Background := "black";
+		AspectLock := false;
+	)
+	{
+		instance boundary : arc(
+			RadiusMajor := 980;
+			RadiusMinor := 980;
+			Background := "grey";
+			Foreground := "white";
+		);
+
+		instance n : vectorText(
+			Label := "N";
+			Units := OuiUnitsWorldCoords;
+			Height := 300;
+			PositionX := 700;
+			PositionY := 0;
+		);
+
+		instance s : vectorText(
+			Label := "S";
+			Units := OuiUnitsWorldCoords;
+			Height := 300;
+			PositionX := -860;
+			PositionY := 0;
+		);
+
+		instance e : vectorText(
+			Label := "E";
+			Units := OuiUnitsWorldCoords;
+			Height := 300;
+			PositionX := -100;
+			PositionY := 800;
+		);
+
+		instance w : vectorText(
+			Label := "W";
+			Units := OuiUnitsWorldCoords;
+			Height := 300;
+			PositionX := -100;
+			PositionY := -800;
+		);
+
+		instance pointer : arc(
+			RadiusMajor := 100;
+			RadiusMinor := 800;
+			NPoints := 4;
+			StartAngle := 1650;
+			FillAngle := 2100;
+			Background := "red";
+			Foreground := "transparent";
+			RotateAngle := 900;
+		);
+
+		function ShowHeading(Angle : OuiIntegerT;)
+		var	amt : OuiIntegerT;
+			left, right, up, down : OuiIntegerT;
+		{
+			pointer.RotateAngle := Angle*10;
+			amt := Angle % 90 * 100 / 90;
+
+			right := 780*amt/100-100;
+			down := 800*(100-amt)/100;
+
+			if (Angle < 90)
+			{
+				n.PositionX := right;
+				n.PositionY := down;
+				s.PositionX := -right;
+				s.PositionY := -down;
+			}
+		}
+	}
+
+	instance f : form
+	{
+		instance c : Compass(StretchVert := 1; StretchHoriz := 1;)
+		{
+			var	a : OuiIntegerT;
+
+			when OuiMsgMouseB1Down
+			{
+				a := a+90;
+				if (a > 360)
+					a := a-360;
+				ShowHeading(a);
+			}
+		}
+	}
+}

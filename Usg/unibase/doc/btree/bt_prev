@@ -1,0 +1,16 @@
+.ND
+.TH BT_PREV BTREE
+.SH NAME
+bt_prev
+.SH SYNOPSIS
+.B bt_prev(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Move to the predecessor of the current key.
+If the current position was end-of-file,
+move to the last key in the index.
+No value is returned.
+The index must be locked,
+or the exception E_NLOCK will be raised.

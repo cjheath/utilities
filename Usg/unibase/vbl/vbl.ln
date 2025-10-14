@@ -1,0 +1,14 @@
+/*LINTLIBRARY*/
+#include	"unibase.h"
+#include	"../h/vbl.h"
+
+/*ARGSUSED*/	link	vl_addrec(v,data,size) VFILE *v; var *data; unsigned size; { return (link)1;}
+/*ARGSUSED*/		vl_close(v) VFILE *v; { ;}
+/*ARGSUSED*/	VFILE *	vl_creat(name) char *name; { VFILE v; return &v; }
+/*ARGSUSED*/		vl_delete(v,l) VFILE *v; link l; { ;}
+/*ARGSUSED*/		vl_lock(v) VFILE *v; { ;}
+/*ARGSUSED*/		vl_ulock(v) VFILE *v; { ;}
+/*ARGSUSED*/	VFILE *	vl_open(name) char *name; { VFILE v; return &v; }
+/*ARGSUSED*/	unsigned vl_read(v,l,d,m) VFILE *v; link l; var *d; unsigned m; { return m; }
+/*ARGSUSED*/		vl_use(v,used,total) VFILE *v; long *used,*total; { ;}
+/*ARGSUSED*/		vl_write(v,l,data,size) VFILE *v; link l; var *data; unsigned size; { ;}

@@ -1,0 +1,63 @@
+.TH \fBWOT\fR 1
+.ad
+.SH NAME
+tele \- a telephone and people index system
+.SH SYNOPSIS
+tele [\-p] match-string
+.SH DESCRIPTION
+\fBWOT\fR is an interactive data base having multiple key fields that will
+enable the user to store and retrieve information about people and companies.
+.PP
+The key fields used by \fBWOT\fR are
+Surname,
+Other names,
+Company,
+Suburb and
+Comments.
+This should allow the user to retrieve the information wanted with a
+minimum amount of data supplied by the user.
+Commands to data base are:
+.in +5
+.IP "f string" 10
+find the input string.
+The input string value will be used to match on any of the key fields.
+.IP "s string" 10
+select from key fields.
+The cursor moves to each key field and the user can then
+enter any search values for any of these fields
+.IP "a" 10
+add a new entry into the tele data base.
+\fBWOT\fR moves from field to field accepting new data.
+Each field is terminated by the return key,
+and the entry may be terminated by the escape key.
+.IP "+" 10
+display the next record that matches the current find or select values.
+After displaying the last match,
+\fBWOT\fR will turn around and display the previous
+find or select.
+.IP "-" 10
+display the previous record that matches the current find or select values.
+After displaying the first match,
+\fBWOT\fR will turn around and display the next
+find or select.
+.IP "c" 10
+change the currently displayed record.
+Each field is moved to in turn.
+A new value can be entered simply by typing over the old value.
+The normal termination of fields by return and escape to terminate
+a change.
+.IP "r" 10
+remove the currently displayed record.
+.IP "d" 10
+duplicate the currently displayed record and place in change mode.
+This allows the entry of several people to a company fro example.
+.IP "p" 10
+print all records from the current find or select
+to the named file.
+.IP "q" 10
+quit from \fBWOT\fR.
+.in -5
+.PP
+The environment variable \fBWOT\fR
+can be used to overide the name of the data base to be accessed.
+The default value for the data base search is ".phone".

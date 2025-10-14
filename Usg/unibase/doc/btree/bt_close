@@ -1,0 +1,11 @@
+.ND
+.TH BT_CLOSE BTREE
+.SH NAME
+bt_close
+.SH SYNOPSIS
+.B bt_close(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Close the index.

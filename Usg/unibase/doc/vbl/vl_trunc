@@ -1,0 +1,20 @@
+.ND
+.TH VL_TRUNC VBL
+.SH NAME
+vl_trunc
+.SH SYNOPSIS
+.B vl_trunc(v,l)
+.br
+.B VFILE   *v;
+.br
+.B link    l;
+.br
+.SH DESCRIPTION
+.PP
+Truncate the record whose link is "l",
+and free the space associated with it.
+This is the usual "record delete" mechanism,
+but is identical to
+.br
+.B vl_write(v,l,(var *)0,(unsigned)0);
+.br

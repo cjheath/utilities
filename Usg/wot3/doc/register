@@ -1,0 +1,27 @@
+.pl 52v
+.nr LL -.3i
+.ND
+.SH
+\fBWOT\fR
+Registration Card
+.sp5
+I have read the license agreement for \fBWOT\fR
+and agree to all terms and conditions.
+I hereby request to be an authorized user.
+.DSL
+               \fBPlease Print\fR
+
+
+\fBSerial Number\fR  ___________
+
+\fBPurchased from\fR ___________________________________
+\fBYour name\fR      ___________________________________
+\fBCompany\fR        ___________________________________
+\fBAddress\fR        ___________________________________
+                     ___________________________________
+\fBSuburb\fR         __________________ \fBState\fR ________
+\fBPostcode\fR       ___________
+
+\fBSignature\fR      _____________________________
+\fBDate\fR           ___/____/____
+.DE

@@ -1,0 +1,43 @@
+xmPanelClassRec
+	ClassPartInitialize,	/* class init part proc */
+	Initialize,		/* initialize           */
+	Realize,		/* realize              */
+	Resize,			/* resize               */
+	Redisplay,		/* expose               */
+	SetValues,		/* set_values           */
+		CalcPanelSize
+	SetValuesAlmost,	/* set_values_almost    */
+		PlaceChildren
+			CalcEdgeValues
+				ComputeAttachment
+				CalcEdgeValue
+					GetPanelOffset
+					CheckBottomBase
+						CheckBottomBase+
+					CheckRightBase
+						CheckRightBase+
+			GetPanelOffset+
+	QueryGeometry,		/* Query Geometry proc  */
+		SortChildren
+		CalcPanelSize
+			CalcEdgeValues
+			SyncEdges
+				CalcEdgeValues
+
+	GeometryManager,	/* geometry_manager       */
+		CheckSizeRequest
+		ChangeIfNeeded
+			CalcPanelSizeWithChange
+				SyncEdges+
+	ChangeManaged,		/* change_managed         */
+		SortChildren
+		PlaceChildren+
+		CalcPanelSize+
+	DeleteChild,		/* delete_child           */
+		SortChildren
+
+	ConstraintInitialize,	/* initialization          */
+		CheckConstraints
+	ConstraintSetValues,	/* set_values proc         */
+		CheckConstraints+
+		SortChildren

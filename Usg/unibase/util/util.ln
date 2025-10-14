@@ -1,0 +1,20 @@
+/*LINTLIBRARY*/
+#include "unibase.h"
+
+/*ARGSUSED*/	db_init() { ;}
+/*ARGSUSED*/	char * mkfname(name,dir,suffix) char *name,*dir,*suffix; { return name;}
+/*ARGSUSED*/	unsigned short getmask(l,n) { return 1;}
+/*ARGSUSED*/	raise(c,s) char *s; { return 1;}
+/*ARGSUSED*/	ex_group(g,p) short g; char **p; { ;}
+/*ARGSUSED*/	mklock(lok,name) lock *lok; char *name; { ;}
+/*ARGSUSED*/	freelock(lok) lock *lok; { ;}
+/*ARGSUSED*/	setlock(lok) lock *lok; { return 1;}
+/*ARGSUSED*/	clrlock(lok) lock *lok; { ;}
+/*ARGSUSED*/	_setunion(s,t,u,z) unsigned short *s,*t,*u; int z; { ;}
+/*ARGSUSED*/	_setinter(s,t,u,z) unsigned short *s,*t,*u; int z; { ;}
+/*ARGSUSED*/	_setzero(s,z) unsigned short *s; int z; { ;}
+/*ARGSUSED*/	_setempty(s,z) unsigned short *s; int z; { return 1;}
+/*ARGSUSED*/	sig_off() { ;}
+/*ARGSUSED*/	sig_on() { ;}
+/*ARGSUSED*/	sig_init() { ;}
+/*ARGSUSED*/	sig_catch(s) int s; { ;}

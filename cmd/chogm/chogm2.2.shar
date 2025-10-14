@@ -1,0 +1,1448 @@
+
+#---------------------------------- cut here ----------------------------------
+# This is a shell archive.  Remove anything before this line,
+# then unpack it by saving it in a file and typing "sh file".
+#
+# Wrapped by brian at hpausli on Thu Sep 29 11:37:26 1988
+#
+# This archive contains:
+#	README		Makefile	chogm.1		chogm.c		
+#
+# Error checking via wc(1) will be performed.
+# Error checking via sum(1) will be performed.
+
+LANG=""; export LANG
+
+echo x - README
+cat >README <<'@EOF'
+Chogm v2 - Recursive descent combined super chown/chgrp/chmod command.
+===================================================================
+
+Chogm was originally written when the s840 release we had did not yet
+contain the CONTRIB chall command.  It has much greater functionality
+than the chall command - modes and umasks can be changed, and file names
+can be read from standard input (eg: find can be piped into chogm).
+Set-user-id files are also handled better by checking for lost or
+changed set-user-id information.  The -u (umask) option is very useful
+for tightening up or broadening permissions.
+
+Some testing has been done, but no formal QA;  if Murphy has anything to
+say on the subject I'm sure that someone will find some bugs.  Chogm
+seems to work well on the HP s300, s500 and s800 so far.  It has not yet
+been tested on any non-HP machines but should work anywhere that has
+System V chown semantics and a working ftw().  (An important portability
+issue is that it uses ftw(3) to descend the directory tree, hence to
+compile it you must have access to an ftw function call.  I'm not sure
+if anyone's done a public domain ftw() yet).  Naturally, user onus
+applies, no responsibility for chogm's behaviour is implied or
+represented by its release, so use it carefully.  Note: chogm should
+NEVER be made set-user-id root!
+
+Please play with it, use it, and let us know how you go and how much it
+gets used.  If you have any problems let us know, we'll try to help, if
+we can (no commitment is made).  Please send bug fixes directly to us,
+we will test them and release an official patch.
+
+See the man page for further information.  The Makefile is not really
+necessary, but is included for completeness.  If you have an HP9000/500
+you should use 'make s500' to compile rather than just 'make'.
+
+Futures - NFS/sym links:
+Chogm needs an option to control recursion across mount points, and
+maybe across symbolic links.  This is needed to avoid recursing into
+NFS land.  Workarounds are possible, specifically, by using some
+variation on 'find -print | chogm -'.  This fix is not possible
+without changing ftw.  This could be done by having a private copy of
+ftw (which would need to be a rewrite of ftw to keep public domain
+status).  The function called by ftw would check and prevent recursion
+somehow (preferably with a global rather than altering ftw's
+interpretation of the function's return value).
+
+Enjoy!
+Brian Coogan & Clifford Heath,
+Hewlett-Packard Australian Software Operation.
+
+UUCP:	hplabs!hpfcla!hpausla!{brian,cjh}
+ACSnet:	{brian,cjh}@hpausla.oz
+
+File Version: $Header: README,v 2.1 88/09/29 11:36:14 brian Exp $
+@EOF
+set -- `sum <README`; if test $1 -ne 36863
+then
+	echo ERROR: README checksum is $1 should be 36863
+fi
+if test "`wc -lwc <README`" != '     51    429   2637'
+then
+	echo ERROR: wc results of README are `wc -lwc <README` should be      51    429   2637
+fi
+
+chmod 444 README
+
+echo x - Makefile
+cat >Makefile <<'@EOF'
+#-------------------------------------------------------------
+# Chogm - recursive descent chown/chgrp/chmod
+# Makefile
+#-------------------------------------------------------------
+# $Header: Makefile,v 2.0 87/01/08 13:12:19 brian Rel $
+
+#CFLAGS	=	-O
+SHELL	=	/bin/sh
+
+IDIR	=	/usr/local/bin
+INAME	=	$(IDIR)/chogm
+MNAME	=	/usr/local/man/man1/chogm.1
+CHALL	=	/usr/local/bin/chall
+FILES	=	README Makefile chogm.1 chogm.c
+
+all:	chogm
+
+chogm: chogm.c
+	$(CC) $(CFLAGS) -o $@ chogm.c
+
+chogm.out: chogm.1
+	nroff -man chogm.1 >$@
+
+s500: ALWAYS
+	$(MAKE) CFLAGS="$(CFLAGS) -Wl,-M8192" all
+
+install: $(INAME) $(MNAME)
+
+# Install chogm, preserving the last chogm.
+$(INAME): chogm
+	-if [ -s $(INAME) ] ;\
+	then \
+		cp $(INAME) $(INAME).old ;\
+	fi
+	cp chogm $(INAME)
+
+$(MNAME): chogm.1
+	cp chogm.1 $@
+
+# Create a link to chogm called chall.  This doesn't work 100% right on
+# systems with no chall, but it's good enough for now.
+CHALLBAK=	/usr/contrib/bin/CHALL
+link: $(CHALL)
+$(CHALL): $(INAME) $(CHALLBAK)
+	-ln -f $(INAME) $(IDIR)/chall
+
+# Back up the existing contrib chall command.
+$(CHALLBAK):
+	-[ -f /usr/contrib/bin/chall -a ! -f $(CHALLBAK) ] && \
+		mv /usr/contrib/bin/chall $(CHALLBAK)
+
+clobber clean:
+	-rm -f chogm *.o ERRS core .oERRS chogm.shar chogm.out
+
+shar: chogm.shar
+chogm.shar: $(FILES)
+	shar -Cvcs $(FILES) >$@
+
+ALWAYS:
+@EOF
+set -- `sum <Makefile`; if test $1 -ne 28907
+then
+	echo ERROR: Makefile checksum is $1 should be 28907
+fi
+if test "`wc -lwc <Makefile`" != '     59    175   1327'
+then
+	echo ERROR: wc results of Makefile are `wc -lwc <Makefile` should be      59    175   1327
+fi
+
+chmod 444 Makefile
+
+echo x - chogm.1
+cat >chogm.1 <<'@EOF'
+.\" $Header: chogm.1,v 2.0 87/01/08 13:12:25 brian Rel $
+.\" nroff -man
+.\" Manual section author: Brian Coogan 31 Oct 86
+.\" ----------------------------------------------------------------
+.TH CHOGM 1
+.ad b
+.SH NAME
+chogm \- change file ownership, group or mode recursively
+.SH SYNOPSIS
+.B chogm
+[
+.B \-o
+] [ owner ]
+[
+.B \-g
+] [ group ]
+[
+.B \-m
+] [ mode ]
+file [ ... ]
+.ig
+ -- one day?? --
+ .SH HP-UX COMPATIBILITY
+ .TP 10
+ Level:
+ HP-UX/CONTRIB (??)
+ .TP
+ Origin:
+ Hewlett-Packard
+ .TP
+ Native Language Support:
+ 8\-bit data, customs, messages.
+..
+.SH DESCRIPTION
+.I Chogm\^
+recursively changes one or more of file ownerships,
+groups and modes recursively.
+If one of the specified files is a directory,
+.I chogm
+recurses down any subdirectories of that directory.
+.I Chogm
+will selectively change any of owner, group or mode -
+one, two, or all of the three characteristics may be changed in
+a command by specifying only the new owner, group or mode.
+.PP
+Options allow unambiguous specification of the new owner, group, and mode,
+and control a number of other aspects of
+.I chogm \&\'s
+behaviour,
+such as recursion,
+handling of set user and group id files,
+and logging of changed files.
+.SS Options
+.de Sh
+\fB\\$1\fP \fI\\$2\fP
+..
+.TP 9
+.Sh -o owner
+Specifies the new owner.
+In interactive usage
+the -o, -g and -m flags may often be omitted,
+as
+.I chogm
+interprets arguments that do not exist as files accordingly (see below).
+Either the user and/or the group may be given as decimal numbers if the
+respective flag is not omitted.
+.TP
+.Sh -g group
+Specify the new group.
+.TP
+.Sh -m mode
+Specify the new mode.
+The syntax used to express file modes is the same as that of
+.IR chmod (1),
+that is,
+3 or 4 digit octal numeric modes or
+symbolic modes may be used.
+.TP
+.Sh -l login
+Specify both the new owner and the new group at the same time.
+The group is derived
+by looking the user name up in the password file and
+using the login group defined there for
+.I loginname
+as the new group.
+.TP
+.Sh -u umask
+Change the file mode
+to look as if it was created with a umask of
+.I umask .
+Any changes given with
+the
+.B -m
+option are applied first.
+Internally,
+the new file mode is arrived at by logically or-ing the three
+.B rwx
+(see
+.I ls (1))
+groups together,
+setting each
+.B rwx
+group to the result,
+and applying the new umask.
+This option is very convenient for broadening or narrowing permissions
+where a mixture of executable and text files may be present.
+.TP
+.B -n
+Don't recurse.
+Each argument is treated as a plain file and is modified without
+recursion into subdirectories.
+Mostly used with the
+.B -
+argument to prevent recursion on filenames generated by
+.IR find (1).
+.TP
+.B -v
+Verbose.
+The name of each modified file is printed on the standard output
+as it is changed.
+Note that the names of files that are not modified do not get printed.
+.TP
+.B -W
+Always warn about set-user-id and set-group-id files.
+This flag is only useful to the superuser,
+who will not be warned about the presence of files
+with these bits set unless it is given.
+.TP
+.B -Q
+Prevent warnings about set-user-id and set-group-id files.
+This flag is only useful to the non-superuser and is provided to
+allow disabling of the default warnings.
+By default,
+a non-superuser is warned when ownership is changed on files
+with these bits set
+as the set-user-id and set-group-id bits are always cleared by the kernel
+(see
+.IR chown (2)).
+.TP
+.B -P
+Preserve set-user-id and set-group-id information.
+Files with these mode bits set will be left unchanged if this flag is given.
+A warning message will be printed when such files
+are encountered if the
+.B -W
+flag is given as well,
+or the user is not super-user.
+.TP
+.B --
+The next argument is treated as a file even if it begins with the
+.B -
+character.
+.PP
+In operation,
+.I chogm
+will not touch a file that has the required ownership, group and mode
+characteristics in any way -
+the file creation
+time will not be changed,
+the user need not have permission to modify the ownership
+of such files,
+and the
+.B -v
+flag will not print their names.
+Although use of
+.I chogm
+is not restricted to the super-user,
+the usual
+HP-UX
+file permissions control the ability of users to effect file
+ownership or mode changes.
+.PP
+.I Chogm
+intuits whether an unqualified initial argument is an owner, group or mode
+change specifier if no file of that name exists using the following
+algorithm.
+If no such file does exist,
+and
+.I chogm
+does not yet have a user name,
+if a valid user of that name exists the argument is
+assumed to be the user name.
+If no user of that name exists,
+but a group of that name does exist,
+.I chogm
+uses the argument as the group name.
+If neither user nor group exist,
+and the argument is a valid file mode,
+it is used as the mode.
+This scheme allows the options to be omitted in most normal usage,
+providing
+a convenient command syntax like that of the Hewlett-Packard
+.I CONTRIB
+.IR chall(1)
+command.
+Note that the
+.BR -o ,
+.BR -g ,
+and
+.B -m
+flags should be used to qualify arguments
+in cases where there might be any ambiguity.
+In particular,
+if
+.I chogm
+is used in scripts these options should be used to remove any ambiguities
+that might conceivably
+arise were a file to appear or disappear at some time in the future.
+.PP
+A file name of
+.B -
+causes
+.I chogm
+to read standard input for an argument list.
+File names are expected to appear one per line and
+shell wildcard metacharacters are not expanded.
+The
+.B -n
+flag is often used here to prevent recursion on the specified files.
+.PP
+The set-user-id and set-group-id flags
+are provided to prevent loss of information and allow
+detection of possible security violations.
+.SH EXAMPLES
+The first example
+changes the owner only of all files underneath /usr/local/bin to the
+.I bin
+user,
+and the second
+changes (only) the group of all files underneath /usr/spool/receive to
+.IR lp :
+.IP
+chogm bin /usr/local/bin
+.IP
+chogm -g lp /usr/spool/receive
+.PP
+For all files and directories under the notes directory,
+change the ownership to
+.IR root , 
+the group to
+.IR bin ,
+and remove any write bits from the permission mask:
+.IP
+chogm root bin -w notes
+.PP
+Remove set-group-id bits from all files owned by user nasty:
+.IP
+find / -user nasty -perm -2000 -print | chogm g-s -vn -
+.PP
+Remove group and write permissions from all my files and let me know
+which files had those permissions (typed to
+.IR sh (1)):
+.IP
+chogm -vu 022 $HOME
+.PP
+Some others:
+.IP
+chogm -l uucp -u 0 /usr/spool/uucppublic
+.br
+chogm -l uucp 600 L.sys
+.SH SEE ALSO
+ls(1),
+chall(1) (CONTRIB),
+chown(1),
+chown(2),
+chgrp(1),
+chmod(1),
+ftw(3),
+passwd(5).
+.SH FILES
+.nf
+/etc/passwd
+/etc/group
+.fi
+@EOF
+set -- `sum <chogm.1`; if test $1 -ne 51899
+then
+	echo ERROR: chogm.1 checksum is $1 should be 51899
+fi
+if test "`wc -lwc <chogm.1`" != '    274   1194   6633'
+then
+	echo ERROR: wc results of chogm.1 are `wc -lwc <chogm.1` should be     274   1194   6633
+fi
+
+chmod 444 chogm.1
+
+echo x - chogm.c
+cat >chogm.c <<'@EOF'
+static char RcsId[] = "$Header: chogm.c,v 2.2 88/05/03 13:55:01 brian Exp $";
+
+/* chogm.c
+ *	Change the ownership and/or group and/or access modes of files
+ *	and directories recursively.
+ *
+ *	Usage:
+ *	    chogm [-o owner] [-g group] [-m NNN] [-m [ugoa][+-=][rwxst] ] files
+ *
+ *	Other options exist!  See usage() below for a complete summary.
+ *
+ *	Notes:
+ *	If a file argument doesn't exist, it is checked to see if it is
+ *	a mode, user or group (in that order) and used appropriately.
+ *	(This allows the command syntax of the less powerful HP
+ *	CONTRIB chall command to work for chogm).
+ *	Flag arguments may be repeated inside the files list, but the -{ogm}
+ *	flag must be used to avoid the nasty ambiguities that might otherwise
+ *	arise.  This is an undocumented feature.
+ *	The user and/or group may be numbers, which are interpreted correctly
+ *	as numeric user/group ids if a user of that name does not exist in
+ *	the password file.  Numeric uid/gids need the -og flags.
+ *	Filenames starting in - may be preceded by the special flag "--" to
+ *	avoid the usage message.
+ *	The owner and group are treated much as chown(1) and chgrp(1);
+ *	the file mode is as in chmod(1).
+ *	NB: Uses System V library function recursive descent function ftw().
+ *
+ *	Examples:
+ *		chogm cjh redgum file1 dir1
+ *		chogm -l uucp go-w ~uucp
+ *		chogm guest other -w ~guest
+ *		chogm -g uucp -w /usr/spool/uucppublic -m +w /tmp/uucptmp
+ *		chogm root -w -- --READ_ME--
+ *	In creating fred's account:
+ *		chogm -l fred -u 022 ~fred
+ *
+ *	Author:	Clifford Heath;   hacks by Brian Coogan (hpausla!brian).
+ *		Hewlett Packard Australian Software Operation.
+ *		Copyright (C) 1986 Hewlett-Packard Australia
+ *		All rights reserved.
+ */
+
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <stdio.h>
+#include <errno.h>
+#include <ftw.h>
+#include <pwd.h>
+#include <grp.h>
+
+#define	NAME_BUF	1024			/* Size of filename buffer */
+#define	odigit(c)	((c)>='0' && (c)<'8')	/* Octal digit */
+#define	S_ISUGID	(S_ISUID|S_ISGID)	/* Setuid/setgid */
+
+int		mode_off;	/* Chmod modes off */
+int		mode_on;	/* Chmod modes on */
+int     	uid = -1,	/* Uid/Gid to change to, -1 if not changing */
+		gid = -1;
+int		mflag = 0;	/* Set if changing modes */
+int		verbose = 0;	/* Set to log successfully changed file names */
+int		recurse = 1;	/* True to recurse */
+int		umasking = 0;	/* Masking as if by umask */
+int		mask = 0;	/* umask value for above */
+int		suid_warn = 0;	/* Warn if file is setuid/gid */
+int		suid_keep = 0;	/* Don't change setuid/gid files */
+int		suid_sshh = 0;	/* Don't warn non-root on setuid/gid files */
+
+int		wasuid = 0;	/* Last argument was a user id */
+int		isuid = 0;	/* This argument is a user id */
+int		Uid;		/* Current user id */
+
+int		change();
+void		call_change();
+char		*Name;		/* Global version of argv[0] */
+struct	passwd  *pswd, *getpwnam();
+struct	group   *grp, *getgrnam();
+char		*strchr(), *strrchr();
+
+
+main(argc, argv)
+int     argc;
+char	*argv[];
+{
+	register char	*p;
+	int		seenfile = 0;
+
+#ifdef	lint
+	p = RcsId;
+#endif	lint
+
+	/*
+	 *	Save program name for error messages.
+	 */
+	if ((Name = strrchr(argv[0], '/')) == (char *) 0)
+		Name = argv[0];
+	else
+		Name++;
+
+	Uid = getuid();
+
+
+	/*
+	 *	Must have something to do and something to do it to.
+	 */
+	if (argc < 3)
+		usage('\0');
+
+	argc--, argv++;
+	while (argc > 0)
+	{
+		wasuid = isuid;
+		isuid = 0;
+
+		/*
+		 *	Skip arguments that got removed (ie: . and ..)
+		 */
+		if (**argv == '\0')
+		{
+			argv++, argc--;
+			continue;
+		}
+
+		if (**argv == '-' && argv[0][1] != '\0')
+		{
+			p = argv[0]+1;
+			argc--, argv++;
+			while (*p) switch (*p++)
+			{
+			case 'o':		/* Owner */
+				if (argc <= 0)
+				{
+					error("Missing name for -o\n");
+					exit(1);
+				}
+				if (!isuser(*argv))
+				{
+					error("Invalid user %s\n", *argv);
+					exit(1);
+				}
+				argc--, argv++;
+				break;
+
+			case 'l':		/* Owner & Group from passwd */
+				if (argc <= 0)
+				{
+					error("Missing name for -L\n");
+					exit(1);
+				}
+				if (!isloginuser(*argv))
+				{
+					error("Invalid user %s\n", *argv);
+					exit(1);
+				}
+				argc--, argv++;
+				break;
+
+			case 'g':		/* Group */
+				if (argc <= 0)
+				{
+					error("Missing name for -g\n");
+					exit(1);
+				}
+				if (!isgroup(*argv))
+				{
+					error("Invalid group %s\n", *argv);
+					exit(1);
+				}
+				argc--, argv++;
+				break;
+
+			case 'm':		/* Mode */
+				if (argc <= 0)
+				{
+					error("Missing mode for -m\n");
+					exit(1);
+				}
+				getmode(*argv);
+				mflag = 1;
+				argc--, argv++;
+				break;
+
+			case 'r':	/* Allow chmod-like shorthand */
+			case 'w':
+			case 'x':
+			case 't':
+			case 's':
+				getmode(argv[-1]);
+				mflag = 1;
+				p = "";
+				break;
+
+			case 'u':	/* Simulate umask */
+				mask = atoo(*argv);
+				if (mask > 01000 || mask < 0)
+				{
+					error("illegal octal umask value 0%2o",
+						mask
+					);
+					exit(1);
+				}
+				mask = ~mask;
+				umasking++;
+				argc--, argv++;
+				break;
+
+			case 'v':	/* Print file names as changed */
+				verbose = 1;
+				break;
+
+			case 'n':	/* Don't recurse */
+				recurse = 0;
+				break;
+
+			case 'P':	/* Don't touch setuid/gid files */
+				suid_keep = 1;
+				break;
+
+			case 'W':	/* Warn about setuid/gid files */
+				suid_warn = 1;
+				break;
+
+			case 'Q':	/* Don't warn non-root re setuid/gid */
+				suid_sshh = 1;
+				break;
+
+			case '-':	/* Next arg is a file */
+				seenfile = 1;
+				break;
+
+			default:
+				usage('\0');
+			}
+			continue;
+		}
+		else if (**argv == '-')
+		{
+			char	buf[NAME_BUF];
+			int	len;
+
+			/*
+			 *	We had a "-" argument, read names from stdin.
+			 */
+			while (fgets(buf, NAME_BUF, stdin) != NULL)
+			{
+				len = strlen(buf);
+
+				/*
+				 *	Check for filenames > NAME_BUF.
+				 *	Shouldn't mind strings terminated by
+				 *	EOF, but does....
+				 */
+				if (len == NAME_BUF-1)
+				{
+					error("filename too long, skipped: %s",
+						buf
+					);
+					continue;
+				}
+				if (buf[len-1] == '\n')
+					buf[--len] = '\0';
+				if (len == 0)	/* blank lines are OK? */
+					continue;
+
+				call_change(buf);
+				seenfile = 1;
+			}
+
+			if (--argc <= 0)
+				break;
+			argv++;
+			continue;
+		}
+
+		/*
+		 *	If the file doesn't exist, it may be a user/group/mode
+		 *	argument.  Check to see that it's legal.  If we have
+		 *	a owner already, then force it to be a group.
+		 */
+		if (access(*argv, 0) < 0)
+		{
+			if (seenfile)
+				goto badfile;
+
+			/*
+			 *	See if it's a numeric mode first
+			 */
+			if (all(*argv, "01234567"))
+				goto mode;
+			/*
+			 *	If last arg was a user id, try for group only
+			 */
+			else if (!wasuid && isuser(*argv))
+				;
+			/*
+			 *	Is it a group?
+			 */
+			else if (isgroup(*argv))
+				;
+			/*
+			 *	Else it has to be a mode or we complain
+			 */
+			else if (in(*argv, "=-+"))
+			{
+			 mode:
+				getmode(*argv);
+				mflag = 1;
+			}
+			else
+			{
+				/*
+				 *	You blew it, Mr. User...
+				 */
+			  badfile:
+				error(
+					"%s: No such file%s\n",
+					*argv,
+					seenfile ? "" : " (or user/group)"
+				);
+			}
+		}
+		else
+		{
+			if (bad_dot_star(argc, argv))
+			{
+#define DOTMSG	"Warning: ignoring . and .. - use either separately.\n"
+				error(DOTMSG);
+				seenfile++;
+				continue;
+			}
+
+			/*
+			 *	Process a file/directory.
+			 */
+			call_change(*argv);
+			seenfile = 1;
+		}
+		argc--, argv++;
+	}
+
+	if (! seenfile)
+		usage('\0');
+
+	exit(0);
+	/* NOT REACHED */
+}
+
+char *options[] = {
+	"Options:\n",
+	"-o owner\tChange file owner to owner\n",
+	"-g group\tChange file group to group\n",
+	"-m mode\t\tChange file mode to mode, which may be symbolic\n",
+	"-l login\tChange file owner & group as if created by login\n",
+	"-u umask\tChange file modes as if created with umask\n",
+	"-v\t\tLog names of changed files\n",
+	"-n\t\tDon't recurse down directories\n",
+	"-P\t\tPreserve setuid/setgid information\n",
+	"-W/-Q\t\tDo/don't warn about setuid/setgid information changes\n",
+	"-\t\tRead file names from stdin\n",
+	"owner\t\tacts like -o owner\n",
+	"group\t\tacts like -g group\n",
+	"mode\t\tacts like -m mode\n",
+	(char *) NULL
+};
+
+usage(c)
+char	c;
+{
+	char	**pp;
+
+	if (c != '\0')
+		error("Invalid option %c!\n", c);
+
+	fprintf(stderr, "Usage: %s <options> [...] file ...\n", Name);
+
+	for (pp = options;  *pp != (char *) NULL; pp++)
+		fprintf(stderr, "%s", *pp);
+	exit(1);
+}
+
+static int	bothflag = 0;
+
+/*
+ *	Set both group and user name, as for a login user.
+ */
+isloginuser(name)
+char	*name;
+{
+	int	val;
+
+	bothflag = 1;
+	val = isuser(name);
+	bothflag = 0;
+
+	return (val);
+}
+
+/*
+ *	Find out if 'name' is a user, if so, install it.
+ *	An all numeric userid will first be looked up in the password file,
+ *	then used as a literal.
+ */
+isuser(name)
+char	*name;
+{
+	setpwent();
+	pswd = getpwnam(name);
+	endpwent();
+	if (pswd == (struct passwd *) 0)
+	{
+		if (bothflag || ! all(name, "0123456789"))
+			return 0;
+		uid = atoi(name);
+		isuid = 1;
+		return 1;
+	}
+	uid = pswd->pw_uid;
+	if (bothflag)
+		gid = pswd->pw_gid;
+	isuid = 1;
+	return 1;
+}
+
+/*
+ *	Find out if 'name' is a group, if so, install it.
+ */
+isgroup(name)
+char	*name;
+{
+	setgrent();
+	grp = getgrnam(name);
+	endgrent();
+	if (grp == (struct group *) 0)
+	{
+		if (! all(name, "0123456789"))
+			return 0;
+		gid = atoi(name);
+		return 1;
+	}
+	gid = grp->gr_gid;
+	return 1;
+}
+
+
+/*
+ *	Make the changes to the file/dir found by ftw.
+ */
+change(name, st, type)
+char	*name;
+struct	stat	*st;
+int	type;
+{
+	int	myuid, mygid;		/* target uid/gid */
+	int	mode;			/* target mode */
+	int	chowning,		/* set if need to chown */
+		chmodding;		/* set if need to chmod */
+
+	switch (type)
+	{
+	case FTW_F:		/* File */
+	case FTW_D:		/* Directory */
+		break;
+
+	case FTW_DNR:		/* Non-readable directory */
+		error("can't read dir %s, contents unchanged\n", name);
+		break;
+
+	case FTW_NS:		/* No stat */
+		error("%s: can't stat, not changed\n", name);
+		return 0;
+	}
+
+	/*
+	 *	Work out mode changes.
+	 */
+	mode = st->st_mode & ~ S_IFMT;
+	if (mflag)
+		mode = ((mode & ~mode_off) | mode_on);
+
+	if (umasking)
+	{
+		/*
+		 *	Or all the rwx groups together...
+		 */
+		int t = (mode | mode >> 3 | mode >> 6) & 07;
+
+	 	/*
+		 *	...and duplicate the result into each rwx group,
+		 *	keeping suid information not explicitly umasked off.
+		 */
+		t = t | t << 3 | t << 6;
+		mode = ((mode & (S_ISUGID|S_ISVTX)) | t) & mask;
+	}
+	chmodding = mode != (st->st_mode & ~S_IFMT);
+
+	/*
+	 *	Work out changes for uid/gid information.
+	 */
+	myuid = uid != -1 ? uid : st->st_uid;
+	mygid = gid != -1 ? gid : st->st_gid;
+	chowning = (myuid != st->st_uid || mygid != st->st_gid);
+
+	/*
+	 *	Check setuid/gid information if file was setuid or setgid.
+	 */
+	if (
+		(st->st_mode & S_ISUGID)
+		&&
+		check_suid(name, st, mode, chowning, chmodding, myuid, mygid)
+	)
+		return(0);
+
+	/*
+	 *	Do nothing...
+	 */
+	if (! chowning && ! chmodding)
+		return 0;
+
+	/*
+	 *	Only change file mode if it's not already what we want.
+	 *	Chmod first as we may not own the file in a minute, and
+	 *	then we won't be able to.
+	 */
+	if (chmodding && chmod(name, mode) < 0)
+	{
+		Perror(name);
+
+		if (errno == EPERM) /* Only give one error per file */
+			return 0;
+	}
+
+	/*
+	 *	Only change owner/group if we need to.
+	 */
+	if (chowning && chown(name, myuid, mygid) < 0)
+	{
+		Perror(name);
+		return 0;
+	}
+
+	/*
+	 *	Print file name (if we got here, it was successfully changed).
+	 *	Failures are logged on stderr above.
+	 */
+	if (verbose)
+		printf("%s\n", name);
+
+	return 0;
+}
+
+/*
+ *	Return true if any char from c is in s.
+ */
+in(s, c)
+register char	*s, *c;
+{
+	register char	*cp;
+
+	for (; *s != '\0'; s++)
+		for (cp = c; *cp != '\0'; )
+			if (*cp++ == *s)
+				return 1;
+	return 0;
+}
+
+/*
+ *	Return true if all chars from s are in c.
+ */
+all(s, c)
+register char	*s, *c;
+{
+	register char	*cp;
+
+	for (; *s != '\0'; s++)
+	{
+		for (cp = c; *cp != '\0'; cp++)
+			if (*cp == *s)
+				break;
+		if (*cp == '\0')
+			return 0;
+	}
+	return 1;
+}
+
+
+/*
+ *	Parse chmod style modes and set mode_on and mode_off accordingly.
+ */
+getmode(s)
+char	*s;
+{
+	/* [ugoa][-+=][rwxst] */
+	char	*ugo = "ugo";
+	char	*rwxts = "rwxts";
+	char	*p;
+	register i;
+	int	on;
+	int	ugo_set;
+	int	value;
+	int	my_mode_off, my_mode_on;
+
+	if (odigit(s[0]) && odigit(s[1]) && odigit(s[2]))
+	{
+		/*
+		 *	NB: Setuid/gid bit is always killed with octal mode.
+		 */
+		my_mode_on = atoo(s);
+		my_mode_off = 07777;
+		goto wrap_up;
+	}
+
+	my_mode_on = mode_on;
+	my_mode_off = mode_off;
+ again:
+	if (strchr(ugo, *s))
+	{
+		ugo_set = 0;
+		while (p = strchr(ugo, *s++))
+			ugo_set |= 01 << (p-ugo);
+		s--;
+	}
+	else
+	{
+		if (*s == 'a')
+			s++;
+		ugo_set = 07;
+	}
+
+	/*
+	 *	Look for the + - or =
+	 */
+	if (*s == '=')
+	{
+		if (ugo_set & 01)
+			my_mode_off |= S_ISUID | S_ISVTX | 0700;
+		if (ugo_set & 02)
+			my_mode_off |= S_ISGID | 0070;
+		if (ugo_set & 04)
+			my_mode_off |= 0007;
+		on = 1;
+	}
+	else if (*s == '-')
+		on = 0;
+	else if (*s == '+')
+		on = 1;
+	else
+	{
+	bad:	error("invalid mode %c, use NNN or [ugoa][=-+][rwxts]\n", *s);
+		exit(1);
+	}
+	s++;
+
+	/*
+	 *	Look for rwxts characters.
+	 */
+	value = 0;
+	while (*s && (p = strchr(rwxts, *s)))
+	{
+		switch (p-rwxts)
+		{
+		case 0:						/* Read */
+			for (i = 0; i < 3; i++)
+				if (ugo_set & (01<<i))
+					value |= S_IREAD >> (i*3);
+			break;
+		case 1:						/* Write */
+			for (i = 0; i < 3; i++)
+				if (ugo_set & (01<<i))
+					value |= S_IWRITE >> (i*3);
+			break;
+		case 2:						/* Execute */
+			for (i = 0; i < 3; i++)
+				if (ugo_set & (01<<i))
+					value |= S_IEXEC >> (i*3);
+			break;
+		case 3:						/* Sticky */
+			value |= S_ISVTX;
+			break;
+		case 4:						/* Set[ug]id */
+			if (ugo_set&01)
+				value |= S_ISUID;
+			if (ugo_set&02)
+				value |= S_ISGID;
+			break;
+		default:
+			goto bad;
+		}
+		s++;
+	}
+
+	/*
+	 *	Set my_mode_on and my_mode_off.
+	 */
+	if (on)
+	{
+		my_mode_on |= value;
+		my_mode_off &= ~value;
+	}
+	else
+	{
+		my_mode_on &= ~value;
+		my_mode_off |= value;
+	}
+
+	if (*s == ',')
+	{
+		s++;
+		goto again;
+	}
+	if (*s)
+		goto bad;
+	/*
+	printf("mode_on = 0%o, mode_off = 0%o\n", my_mode_on, my_mode_off);
+	 */
+  wrap_up:
+	mode_on = my_mode_on;
+	mode_off = my_mode_off;
+}
+
+/*
+ *	Print an error message, preceded by the program name.
+ */
+/* VARARGS 1 */
+error(fmt, a1, a2, a3)
+char	*fmt;
+int	a1;
+int	a2;
+int	a3;
+{
+	fprintf(stderr, "%s: ", Name);
+	fprintf(stderr, fmt, a1, a2, a3);
+}
+
+/*
+ *	Print a system error message, preceded by the program name.
+ */
+Perror(str)
+char	*str;
+{
+	fprintf(stderr, "%s: ", Name);
+	perror(str);
+}
+
+
+/*
+ *	Do the real work - call ftw() or change() directly.
+ */
+void
+call_change(file)
+char	*file;
+{
+	struct stat	stb;
+	int		type;
+
+	/*
+	 *	Check that they're doing something!
+	 */
+	if (! umasking && ! mflag && uid == -1 && gid == -1)
+	{
+		error("chown/chgrp/chmod to what?\n");
+		usage('\0');
+	}
+				
+	/*
+	 *	Call ftw() if recursing down directories.
+	 */
+	if (recurse)
+	{
+		(void) ftw(file, change, _NFILE-3);
+		return;
+	}
+
+	/*
+	 *	Call change() directly if not recursing.
+	 */
+	if (stat(file, &stb) < 0)
+		type = FTW_NS;
+	else
+	{
+		if ((stb.st_mode & S_IFMT) == S_IFDIR)
+			type = FTW_D;
+		else
+			type = FTW_F;
+	}
+
+	(void) change(file, &stb, type);
+}
+
+
+atoo(str)
+char	*str;
+{
+	int	o = 0;
+	char	*p = str;
+
+	while (*p != '\0')
+	{
+		if (! odigit(*p))
+			return -1;
+		o *= 8;
+		o += *p++ - '0';
+	}
+	return o;
+}
+
+
+/*
+ *	Warn if setuid/setgid information would be lost on chown,
+ *	or if the user asked to be warned about setuid/gid files.
+ *	A true return value causes the file to remain unchanged.
+ *	Called from change().
+ */
+check_suid(name, st, mode, chowning, chmodding, myuid, mygid)
+char		*name;
+struct stat	*st;
+int		mode;
+int		chowning;
+int		chmodding;
+int		myuid, mygid;
+{
+	int	suid_bits = st->st_mode & S_ISUGID; /* suid/gid bits in mode */
+	char	*msg;				    /* Message to print */
+	char	*lost;				    /* What was lost */
+
+	/*
+	 *	We warn if the warning was asked for, or if setuid info
+	 *	that wasn't removed intentionally would be lost.
+	 */
+	if (
+		suid_warn
+		||
+		(!suid_sshh && Uid != 0 && chowning && (suid_bits & mode))
+	)
+	{
+
+		switch (mode & S_ISUGID)
+		{
+		case S_ISUID:
+			msg = "setuid";
+			break;
+
+		case S_ISGID:
+			msg = "setgid";
+			break;
+
+		case S_ISUGID:
+			msg = "setuid/setgid";
+			break;
+		}
+
+		/*
+		 *	Non-root chown/chmod.
+		 */
+		if (Uid != 0 && chowning)
+		{
+			if (mode & S_ISUGID & mode_on)
+				lost = " not set!"; /* redundant set */
+			else
+				lost = " lost"; /* setuid bits lost */
+		}
+		else if (Uid != 0 && chmodding)
+			lost = " - mode changed";
+
+		/*
+		 *	Root chown/chmod.
+		 */
+		else if (Uid == 0 && chowning)
+		{
+			int o = (mode & S_ISUID) && myuid != st->st_uid;
+			int g = (mode & S_ISGID) && mygid != st->st_gid;
+
+			if (o && g)
+				lost = " - owner & group changed";
+			else if (o)
+				lost = " - owner changed";
+			else if (g)
+				lost = " - group changed";
+		}
+		else if (Uid == 0)
+			lost = " - remains";
+		else
+			lost = ""; /* must have given suid_warn */
+
+		fprintf(stderr, "%s: warning - %s information%s\n",
+			name,
+			msg,
+			suid_keep ? "" : lost
+		);
+	}
+
+	if (suid_keep)
+		return 1;
+
+	return(0);
+}
+
+
+#define	strequal(s1, s2)	(strcmp(s1, s2) == 0)
+#define isdotfile(f)		(strequal(f, ".") || strequal(f, ".."))
+
+/*
+ * Check that the user didn't give an argument of ".*" which expands to
+ * include both directory dotfiles (ie: . and ..).
+ * This is to prevent a naive user recursing down ..  and changing
+ * ownership on many more files than was intended by giving an argument
+ * of ".*" in an attempt to fix ownership of .profile etc.
+ *
+ * True is returned if the argument is "bad".  The argument is "bad" if
+ * it is . or .. and both . and .. from the same directory are present in
+ * the argument list.  The later . or .. is removed from argv.
+ * A sophisticated user may still use an argument of . to affect files in
+ * the current directory, and it is easily possible to get around these
+ * checks - they're only intended to stop accidental recursing.
+ */
+bad_dot_star(argc, argv)
+int     argc;
+char	**argv;
+{
+	char	*curarg = *argv;
+	int	bothdots = 0;
+	int	samedir();		/* FORWARD true iff both same dir */
+	char	*basename();		/* FORWARD returns basename part */
+
+	if (! isdotfile(basename(curarg)))
+		return(0);
+
+	for (argv++; --argc > 0; argv++)
+	{
+		if (
+		    	isdotfile(basename(*argv))
+		    	&&
+		    	! strequal(*argv, curarg)
+		    	&&
+		    	samedir(*argv, curarg)
+		)
+		{
+			bothdots = 1;
+			break;
+		}
+	}
+	if (! bothdots)
+		return 0;
+	/*
+	 *	Remove both arguments from the argument list by making their
+	 *	first byte null.
+	 *	We have to remove the second because later on we can't
+	 *	see the other associated dotfile (it's earlier in
+	 *	argv).  Removing the first is only done for symmetry.
+	 */
+	*argv[0] = curarg[0] = '\0';
+	return 1;
+}
+
+
+/*
+ * Returns the basename (file name part) of the path in the string s.
+ */
+char *
+basename(s)
+char	*s;
+{
+	char	*p = s;
+
+	while (*s != '\0')
+	{
+		if (*s == '/')
+			p = s+1;
+		s++;
+	}
+	return p;
+}
+
+
+/*
+ * Returns true iff the two files named in strings a and b have the same
+ * parent directory.  The check is a straight string comparison, it could
+ * easily be fooled by giving different names.
+ */
+int
+samedir(a, b)
+char	*a, *b;
+{
+	while (*a == *b)
+		a++, b++;
+	while (*a != '\0')
+		if (*a++ == '/')
+			return 0;
+	while (*b != '\0')
+		if (*b++ == '/')
+			return 0;
+	return 1;
+}
+@EOF
+set -- `sum <chogm.c`; if test $1 -ne 10463
+then
+	echo ERROR: chogm.c checksum is $1 should be 10463
+fi
+if test "`wc -lwc <chogm.c`" != '    992   3194  18991'
+then
+	echo ERROR: wc results of chogm.c are `wc -lwc <chogm.c` should be     992   3194  18991
+fi
+
+chmod 444 chogm.c
+
+exit 0

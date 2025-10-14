@@ -1,0 +1,30 @@
+.ND
+.TH VL_READ VBL
+.SH NAME
+vl_read
+.SH SYNOPSIS
+.B unsigned
+.br
+.B vl_read(v,l,data,size)
+.br
+.B VFILE   *v;
+.br
+.B link    l;
+.br
+.B var     *data;
+.br
+.B unsigned size;
+.br
+.SH DESCRIPTION
+.PP
+Read the record whose link is "l" into "data".
+The area pointed to by "data" is "size" bytes long;
+if the record is longer then only the first "size"
+bytes will be read.
+In any case the actual size of the record is returned.
+The size of a record may be found by the call
+.br
+size = vl_read(v,l,(var *)0,(unsigned)0);
+.br
+If the record has been deleted,
+a zero size is returned.

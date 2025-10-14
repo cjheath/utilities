@@ -1,0 +1,682 @@
+.RP
+.pl 52v
+.nr LL -.3i
+.ND
+.TL
+\fBWOT\fR Tutorial
+.AU
+Green R.F.
+.AU
+Heath C.J.
+.AI
+Users Support Group
+.BT
+(c) Copyright 1983,1984,1985 USG
+.AB no
+This document is a tutorial for \fBWOT\fR*,
+a personal telephone and address directory.
+This tutorial is intended for the version of
+\fBWOT\fR which runs on the IBM* personal computer,
+under PC/DOS*.
+.sp 8
+* \fBWOT\fR is a trademark of USG.
+.br
+  IBM and PC/DOS are trademarks of I.B.M. Inc.
+.AE
+.ds CF \fBWOT  TUTORIAL\fR
+.NH
+\fBInstalling WOT\fR
+.R
+.PP
+Load your PC/DOS diskette into drive "A:",
+and the \fBWOT\fR distribution diskette into drive "B:".
+Start PC/DOS as usual,
+by pressing "CNTRL", "ALT" and "DELETE" simultaneously.
+The parts of the following dialogues in \fBbold\fR
+are typed by you,
+and each line is entered by pressing the RETURN key.
+.SH
+\fbInstalling WOT for PC/DOS 1\fR
+.DSI
+A> \fBcopy b:wot1.exe a:wot.exe\fR
+A> \fBcopy b:phone.* a:\fR
+.DE
+.SH
+\fbInstalling WOT for PC/DOS 2\fR
+.DSI
+A> \fBcopy b:wot2.exe a:wot.exe\fR
+A> \fBcopy b:phone.* a:\fR
+A> \fBcopy a:config.sys + b:config.sys\fR
+.DE
+.NH
+\fBGetting started\fR
+.PP
+You can start \fBWOT\fR by issuing the following command:
+.DSI
+A>  \fBwot\fR
+.DE
+.PP
+\fBWOT\fR will display the following screen.
+.DSL
+Surname      *                              Phone number
+Other names  *                                 Business :
+                                              Extension :
+Home Address :                                     Home :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Company      *                                    Phone :
+Department   :                                    Telex :
+
+Address      :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Comments     *
+             :
+             :
+
+Type in what you wish to search for followed by RETURN
+\fBSearch for ?
+Find\fR        + Next        Add          Change       Print
+Select      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+.PP
+The word "Find" is highlighted on the screen
+(You may need to adjust the contrast and brightness controls
+on the monitor in order to see this).
+This indicates that "Find" is the "current command".
+.RS
+.PP
+It is possible to actually find information directly
+from PC/DOS by specifying the word when you start \fBWOT\fR,
+as in this example:
+.DSI
+A> \fBwot wil\fR
+.DE
+.RE
+When \fBWOT\fR commences,
+the "Find" command is active,
+to enable immediate access to information.
+.PP
+Six areas on the screen are marked with an asterisk.
+These "key fields" are used by the "Find" and "Select" commands
+to retrieve the entry.
+.PP
+Type a word,
+or the first part of a word,
+for example "wil",
+and then press the RETURN key.
+\fBWOT\fR will find any entries in the database
+which have a key field commencing with the word typed.
+"wil" will result in the following screen being displayed:
+.DSL
+Surname      * \fBWitherspoon\fR         Phone number
+Other names  * \fBWilbur\l'-6'\fR                 Business : \fB231-5432\fR
+                                     Extension :
+Home Address :                            Home : \fB331-3988\fR
+             :
+Suburb       *
+State        :                        Postcode :
+
+Company      * \fBWitherspoon & Son\fR         Phone : \fB231-5432\fR
+Department   : \fBLaw\fR                       Telex :
+
+Address      : \fBJensen House\fR
+             : \fB900 Collin St.\fR
+Suburb       * \fBMelbourne\fR
+State        : \fBVic\fR                    Postcode : \fB3000\fR
+
+Comments     * \fBinsurance law\fR
+             : \fBSpecialist with insurance claims\fR
+             :
+
+
+             wil
+Find        \fB+ Next\fR        Add          Change       Print
+Select      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+.PP
+The word that you typed "wil", is left on the screen,
+just above the command list,
+so that you can refer to it.
+.PP
+The "current command" is now "+\ Next".
+If you press the RETURN key,
+\fBWOT\fR will perform the current command.
+In this case,
+"+\ Next" will cause
+\fBWOT\fR to look for the next entry which
+has a key field starting with "wil".
+The only other matching entry in the test data provided
+is the following:
+.DSL
+Surname      * \fBWilliams\l'-8'\fR            Phone number
+Other names  * \fBBruce\fR                  Business : \fB846-2345\fR
+                                     Extension : \fB295\fR
+Home Address : \fBFlat 2\fR                     Home :
+             : \fB27 Beagle St\fR
+Suburb       * \fBUpper Corning\fR
+State        : \fBQld\fR                    Postcode :
+
+Company      * \fBExpert Washer Repairs\fR     Phone : \fB846-2345\fR
+Department   :                           Telex :
+
+Address      : \fB46 Mans St\fR
+             :
+Suburb       * \fBHeatherdale\fR
+State        : \fBQld\fR                    Postcode :
+
+Comments     *
+             :
+             :
+
+
+             wil
+Find        \fB+ Next\fR        Add          Change       Print
+Select      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+.PP
+The current command is still "+\ Next".
+If you press the RETURN key,
+\fBWOT\fR will look for the next matching entry.
+Since there isn't one,
+\fBWOT\fR will inform you "There is no next person".
+When this message appears,
+\fBWOT\fR sets the current command to "-\ Previous".
+Pressing RETURN at this stage will result in the display
+of the previous entry seen.
+When the command "-\ Previous" fails,
+\fBWOT\fR will set the current command to "+\ Next",
+so that when you have selected more than one entry,
+you can easily step forwards and backwards through your selection.
+.NH
+\fBSelecting commands\fR
+.R
+.PP
+There are several ways to select commands in \fBWOT\fR.
+The simplest of these is to use the cursor positioning keys,
+which are the ones marked with arrows at the right-hand side of the keyboard.
+The "Num Lock" must be OFF for these keys to work correctly.
+.DSC
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cursor Movement Keys
+.DE
+.PP
+Now,
+if the current command is "-\ Previous" and you want
+to perform a "Find",
+simply press the up arrow key
+followed by the left arrow key,
+and the current command will be "Find".
+Just press RETURN and \fBWOT\fR will display
+the message "Search for ?" that we saw at the start of this tutorial.
+.PP
+Another,
+faster way to activate \fBWOT\fR commands is to type the first
+letter of the command name.
+To activate a "Find" command when the current command
+is "-\ Previous",
+simply press the "F" key.
+\fBWOT\fR will immediately respond with the message "Search for ?",
+without requiring you to type RETURN.
+The commands "+\ Next" and "-\ Previous" may be activated this
+way, by pressing the "+" or "-" keys.
+.bp
+.PP
+The third way to select \fBWOT\fR commands is to use the
+ten function keys at the left-hand end of the keyboard.
+These keys correspond to the commands as shown in the following map:
+.DSC
+       FUNCTION KEY MAP
+ ___________________________ 
+|             |             |
+|  F1         |  F2         |
+|  Select     |  Find       |
+|_____________|_____________|
+|             |             |
+|  F3         |  F4         |
+|  - Previous |  + Next     |
+|_____________|_____________|
+|             |             |
+|  F5         |  F6         |
+|  Change     |  Add        |
+|_____________|_____________|
+|             |             |
+|  F7         |  F8         |
+|  Duplicate  |  Remove     |
+|_____________|_____________|
+|             |             |
+|  F9         |  F10        |
+|  Quit       |  Print      |
+|_____________|_____________|
+.DE
+.NH
+\fBBeing more selective\fR
+.PP
+The "Select" command is like the "Find" command,
+except that it allows you to specify values for each key field.
+When you enter the "Select" command,
+the cursor moves alongside the word "Surname"
+at the top of the screen.
+You may type a value,
+or press RETURN
+or the cursor down (arrow) key
+to move beside "Other names".
+The cursor up and down (arrow) keys may be used to step from
+one key field to another.
+Selected entries will match every value that you enter.
+.bp
+Here is an example of the values being entered:
+.DSL
+Surname      * W                            Phone number
+Other names  *                                 Business :
+                                              Extension :
+Home Address :                                     Home :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Company      *                                    Phone :
+Department   :                                    Telex :
+
+Address      :
+             :
+Suburb       *
+State        :                                 Postcode :
+
+Comments     * _
+             :
+             :
+
+Enter data for the fields you wish to match
+
+Find        + Next        Add          Change       Print
+\fBSelect\fR      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+In this example,
+the cursor is alongside the word "Comments"
+and the only value that has been entered is "W"
+beside the "Surname" field.
+This instructs \fBWOT\fR to look only for entries with surnames
+starting with "W".
+.PP
+When you have entered values for all the fields that must match,
+press RETURN until the cursor leaves the "Comments" field
+and returns to the word "Select".
+At this stage,
+\fBWOT\fR will find the first matching entry
+(unless you didn't enter any values).
+As before,
+the commands "+\ Next" and "-\ Previous" can be used to
+view your selection.
+.NH
+\fBAdding new information\fB
+.PP
+The "Add" command allows you to add an entirely new entry.
+Activate the "Add" command,
+and the cursor will move alongside the word "Surname"
+at the top of the screen.
+You may now fill in any information that you require on the screen
+- just start typing,
+and after typing each field,
+type RETURN to step to the next one.
+.PP
+As you actually start typing data to a field,
+\fBWOT\fR will display a line to show you the maximum
+allowable length of data.
+The line disappears when you leave the field.
+This is illustrated by the following screen,
+in which a user is entering data to the "Postcode" field:
+.DSL
+Surname      * \fBWitherspoon\fR         Phone number
+Other names  * \fBWilbur\fR                 Business : \fB231-5432\fR
+                                     Extension :
+Home Address :                            Home : \fB331-3988\fR
+             :
+Suburb       *
+State        :                        Postcode :
+
+Company      * \fBWitherspoon & Son\fR         Phone : \fB231-5432\fR
+Department   : \fBLaw\fR                       Telex :
+
+Address      : \fBJensen House\fR
+             : \fB900 Collin St.\fR
+Suburb       * \fBMelbourne\fR
+State        : \fBVic\fR                    Postcode : 3___
+
+Comments     *
+             :
+             :
+
+Hit 'End' key to record the new data
+
+Find        + Next        \fBAdd\fR          Change       Print
+Select      - Previous    Duplicate    Remove       Quit
+                                    (c)Copyright 1983 USG
+.DE
+.PP
+You can also move around the fields in any order you wish
+by using the cursor movement (arrow) keys to move
+up and down,
+left and right,
+entering data in whatever order you wish.
+.PP
+To blank out a field that contains data,
+just move to it and press the space bar.
+.PP
+After typing all data you desire on the screen,
+press the "End" key
+(It's next to the arrow keys on the keypad - see diagram).
+\fBWOT\fR will file the data back on the diskette,
+and return to command mode.
+.NH
+\fBChanging an entry\fR
+.PP
+To change an entry,
+call it up using a "Find" or "Select" command,
+and perform the "Change" command.
+The cursor will move alongside the "Surname" field,
+as it did for the "Add" command.
+Use the cursor movement (arrow) keys to move wherever changes are required,
+and type over the existing data.
+When all your changes have been made,
+press the "End" key and \fBWOT\fR will
+return the data to the file.
+.NH
+\fBDuplicating an entry\fR
+.PP
+The "Duplicate" command allows you to make a new entry
+by changing a copy of an existing one.
+It is unnecessary to enter a company's name and address
+for each different person from the company,
+and similarly for members of the same household.
+Simply call up the entry you wish
+to duplicate by using the "Find" or "Select" command,
+and activate the "Duplicate" command.
+This command functions in exactly the same way as the "Change" command,
+except that the entry you change is not the original,
+but a copy.
+.NH
+\fBRemoving an entry\fR
+.PP
+To remove an entry,
+call it up using a "Find" or "Select" command,
+and perform the "Remove" command.
+The entry will be permanently removed from the diskette,
+and the space that was used is freed for use by new data.
+.NH
+\fBSpecifying output format\fR
+.PP
+The "Print" command is used to get printed copy
+of the information stored by \fBWOT\fR
+and also to make the information accessible to other programs.
+The layout of information can be defined by the user.
+This can be used in such applications as pro-forma letters or mailing lists,
+in conjunction with your word processing program.
+.PP
+A print control file is used to specify the layout of
+information printed by \fBWOT\fR.
+The print control file,
+is a normal file,
+which can be created by any text editing program.
+A typical print control file might look like:
+.DSL
+FORM= Pocket index
+1	1	0
+1	17	1
+1	34	Ph
+1	38	12
+.DE
+.PP
+The first line must commence with the keyword "FORM="
+which indicates that this file is a print control file.
+The rest of this line is not used by \fBWOT\fR
+but is for your own information.
+The following lines each contain three fields.
+These are the line number,
+the column number
+and the item to be printed.
+If the item is not numeric it will be printed directly,
+as a heading.
+If it is numeric then the value of the corresponding
+database field is printed.
+A table showing the numbers of all database fields
+is given later.
+.PP
+The preceding print control file specifies the following:
+.DSL
+On line 1, at column 1, print field 0 (Surname).
+On line 1, at column 17, print field 1 (Other names).
+On line 1, at column 34, print the heading "Ph".
+On line 1, at column 38, print field 12 (Company Phone).
+.DE
+.PP
+The highest line number used is one,
+specifying that entries printed will be exactly one line long.
+A method for separating entries by blank lines is shown in the
+next example.
+.PP
+It is important that the print control file
+specifies output in order from left to right,
+and from top to bottom.
+If this rule is not followed \fBWOT\fR will produce scrambled output.
+.PP
+If a field or heading to be printed overlaps the
+following field or heading then it will be truncated.
+.PP
+After a "Select" command has selected all entries
+from the sample data provided
+in which the surname starts with "W",
+this print control file will produce the following output:
+.DSL
+Ward             Len             Ph  213-6657
+West             Janet           Ph  654-7902
+Williams         Bruce           Ph  846-2345
+Witherspoon      Wilbur          Ph  231-5432
+Wotney           Robert          Ph  432-5478
+.DE
+A printed list like this
+containing all your telephone and address directory,
+could be used when \fBWOT\fR was not available.
+.bp
+.PP
+The fields of the database are numbered
+for printing purposes,
+as shown in this table:
+.DSL
+Surname      *  0                       Phone number
+Other names  *  1                          Business :  2
+                                          Extension :  3
+Home Address :  5                              Home :  4
+             :  6
+Suburb       *  7
+State        :  8                          Postcode :  9
+
+Company      *  10                            Phone :  12
+Department   :  11                            Telex :  13
+
+Address      :  14
+             :  15
+Suburb       *  16
+State        :  17                         Postcode :  18
+
+Comments     *  19
+             :  20
+             :  21
+.DE
+.bp
+.PP
+Here is another example of a print control file.
+It may be used for direct printing of mailing labels.
+The labels are assumed to be in one column,
+and eight lines long.
+.DSL
+FORM= Mailing labels
+1	1	0
+1	15	,
+1	16	1
+2	1	10
+3       1	14
+4	1	15
+5	1	16
+5	20	18
+6	1	17
+8	1
+.DE
+The first line tells \fBWOT\fR that the file is a print control file,
+and reminds you that it is for printing mailing labels.
+The last line specifies printing on line eight,
+but prints nothing on it.
+This is the highest line number used,
+so entries are printed every eight lines.
+.PP
+This print control file will produce the following output,
+given the same selection as before:
+.DSL
+Ward          ,Len
+Right Truck Sales
+27 Jones St
+
+Jonestown          3716
+Vic
+
+
+West          ,Janet
+Unorthodox Engineering Inc.
+Suite 4
+124 Pipps St.
+Chatsney           2032
+NSW
+
+
+Williams      ,Bruce
+Expert Washer Service
+46 Mans St
+
+Heatherdale
+Qld
+
+
+Witherspoon   ,Wilbur
+Witherspoon & Son
+Jensen House
+900 Collin St.
+Melbourne          3000
+Vic 
+
+
+Wotney        ,Robert
+Wotney Whistles Pty. Ltd.
+
+999 Last Ave
+Sth Brisbane       7120
+Qld
+
+
+.DE
+.NH
+\fBAlternative WOT databases (PC/DOS 2)\fR
+.PP
+You may wish to organise your
+telephone and address lists into separate databases.
+.PP
+A sales manager may place all his sales prospects
+in the same database for easy access.
+A personnel manager may keep a \fBWOT\fR
+database for all company employees.
+You may like to distinguish between "personal"
+and "business" telephone and address directories.
+.PP
+If you are using PC/DOS 2 then there is a convenient mechanism
+that allows you to select different \fBWOT\fR
+databases.
+If the \fBWOT\fR environment variable is set then this value is
+used as the database name,
+instead of the standard name, "phone".
+You can set an environment variable under PC/DOS 2 by using the SET command.
+The command:
+.DSI
+A> \fBset wot=sales\fR
+A>
+.DE
+will set the \fBWOT\fR environment variable to "sales".
+When you next start \fBWOT\fR,
+it will use the \fBWOT\fR database called "sales".
+It is not necessary to set this variable
+every time before entering \fBWOT\fR,
+only when you want to select a different \fBWOT\fR database.
+Once set it will stay set until you restart your machine,
+or until you change the value with another set command.
+To find out what the current value of the \fBWOT\fR environment variable
+is simply type:
+.DSI
+A> \fBset\fR
+COMSPEC=A:COMMAND.COM
+PATH=A:
+WOT=sales
+
+A>
+.DE
+This shows the values of all the environment variables
+that have been set.
+.PP
+If you have selected a new \fBWOT\fR database,
+that does not already exist,
+\fBWOT\fR will ask whether you want it created.
+By replying "y" \fBWOT\fR will create the new database.
+Any other response results in a return to PC/DOS.
+.PP
+\fBWOT\fR creates three files for its work.
+These files have the suffices ".DTA", ".NDX" and ".LNK".
+If you wish to delete,
+copy or rename
+an existing \fBWOT\fR database make sure
+you operate on these three files together.
+.bp
+.NH
+\fBSummary of commands\fR
+.RS
+.IP "\fBFind\fR" 12
+Allows the fast retrieval of entries.
+.IP "\fBSelect\fR" 12
+Allows more selective retrieval of entries.
+.IP "\fBNext\fR" 12
+Step forward through your current "Found" or "Selected" entries.
+.IP "\fBPrevious\fR" 12
+Step backward through your current "Found" or "Selected" entries.
+.IP "\fBAdd\fR" 12
+Allows you to add a new entry.
+.IP "\fBChange\fR" 12
+Allows you to alter details contained in an entry.
+.IP "\fBDuplicate\fR" 12
+Allows you to make a new entry
+by copying from an existing one and then changing it.
+.IP "\fBRemove\fR" 12
+Allows you to throw away an unwanted entry.
+.IP "\fBPrint\fR" 12
+Allows you to get printed copy,
+and also to make the information readable to other programs.
+.IP "\fBQuit\fR" 12
+Gets you back to PC/DOS.
+.RE

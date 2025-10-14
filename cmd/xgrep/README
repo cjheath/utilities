@@ -1,0 +1,4 @@
+A version of grep which shows context lines around the matches.
+Also supports \< and \> for word boundaries.
+
+Now superceded by the features of modern greps.

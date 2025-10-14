@@ -1,0 +1,16 @@
+#!/usr/contrib/bin/play -fw1600
+
+# DarkEyes, scripted by Clifford Heath.
+
+#    <music> is composed of notes (a, as, bf, b, c, cs, etc.), octaves
+#	(o1 - o5), and durations (tw,tdh,th,tdq,tq,tde,te,ts,r)
+
+tq o3 gs a tdq bf te a th a
+tq o3 gs a tdq bf te a th a
+tq o3 a o4 d tdq d te cs th cs
+tq o4 e o4 f tdq e te d th d
+
+tq o4 e o4 f tdq e te d th o3 as
+tq o4 e o4 f tdq e te d th o3 a
+tq o3 gs a tdq bf te a th a
+tq o4 e o4 f th d

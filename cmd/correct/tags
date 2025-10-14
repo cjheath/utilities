@@ -1,0 +1,41 @@
+Madd	add.c	/^main(argc, argv)$/
+Mcorrect	correct.c	/^main(argc, argv)$/
+Mgenerate	generate.c	/^main()$/
+Mgood	good.c	/^main(argc, argv)$/
+Mshrink	shrink.c	/^main()$/
+Mtweak	tweak.c	/^main()$/
+add	hash.c	/^add(word)$/
+add_priv	correct.c	/^add_priv(w)$/
+append	correct.c	/^append(fd, w)$/
+commit	correct.c	/^commit(backup, old, new)$/
+correct	correct.c	/^correct(fp)$/
+correct_file	correct.c	/^correct_file(file)$/
+correct_filter	correct.c	/^correct_filter()$/
+fix	correct.c	/^fix(w)$/
+gc	correct.c	/^gc(fp)$/
+generate	generate.c	/^generate(word, options)$/
+get_file	correct.c	/^get_file(file)$/
+get_fp	correct.c	/^get_fp(fp)$/
+get_other	correct.c	/^get_other()$/
+get_priv	correct.c	/^get_priv()$/
+getw	correct.c	/^getw(fp, buf)$/
+good	hash.c	/^good(word)$/
+hash	hash.c	/^hash(word)$/
+in_context	correct.c	/^in_context(w)$/
+init	correct.c	/^init()$/
+interrupt	correct.c	/^interrupt()$/
+last	generate.c	/^#define	last(s)		((s)[strlen(s)-1])	\/* Last char o/
+nexthash	hash.c	/^nexthash()$/
+open_priv	correct.c	/^open_priv(mode)$/
+out	tweak.c	/^out(s)$/
+outc	correct.c	/^outc(c)$/
+outstr	correct.c	/^outstr(str)$/
+req_open	correct.c	/^req_open(file, mode)$/
+request_word	correct.c	/^request_word(w)$/
+spell	correct.c	/^spell(fp)$/
+spell_file	correct.c	/^spell_file(file)$/
+substitute	generate.c	/^substitute(word, suffix, replace)$/
+tweak	tweak.c	/^tweak()$/
+ungc	correct.c	/^ungc(c, fp)$/
+writeback	correct.c	/^writeback()$/
+zap_context	correct.c	/^zap_context()$/

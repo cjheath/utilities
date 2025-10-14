@@ -1,0 +1,27 @@
+.ND
+.TH BT_FIND BTREE
+.SH NAME
+bt_find
+.SH SYNOPSIS
+.B bt_find(b,key,size)
+.br
+.B BTREE\ \ \ *b;
+.br
+.B var\ \ \ \ \ *key;
+.br
+.B int\ \ \ \ \ size;
+.br
+.SH DESCRIPTION
+Search for the key in the index.
+At present,
+size must be BTKSIZ = 20.
+The key at the current position
+will be greater than or equal to "key".
+The return value differentiates these cases
+according to the user-supplied comparison function;
+1 for equal
+or 0 for not equal.
+The key found is not returned;
+this function is performed by bt_this(BTREE).
+The index must be locked,
+or the exception E_NLOCK will be raised.

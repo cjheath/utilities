@@ -1,0 +1,106 @@
+.TH XGREP 1 "User contributed software"
+.ad b
+.SH NAME
+xgrep \- search a file for a pattern
+.SH SYNOPSIS
+.tr ~  
+.B xgrep
+[ options ] expression [ files ]
+.SH DESCRIPTION
+.I Xgrep\^
+searches the input
+.I files\^
+(standard input default)
+for lines matching
+a pattern.
+Normally, each line found
+is copied to the standard output.
+.I Xgrep\^
+patterns are limited regular
+.IR expression s
+in the style of
+.IR ed (1)
+with the addition of \\< and \\> for beginning and end of word as in vi;
+it uses a compact non-deterministic algorithm.
+The following
+.I options\^
+are recognized:
+.PP
+.PD 0
+.TP 6
+.B \-v
+All lines but those matching
+are printed.
+.TP
+.B \-xN
+Give N lines of context before and after each match (default 3 lines)
+.TP
+.B \-h
+Highlight the matching strings if 
+.BR $TERM
+is capable of it.
+.TP
+.B \-c
+Only a count of matching lines is printed.
+.TP
+.B \-i
+Ignore upper/lower case distinction during comparisons.
+.TP
+.B \-l
+Only the names of files with matching lines are listed (once),
+separated by new-lines.
+.TP
+.B \-n
+Each line is preceded by
+its relative line number in the file.
+.TP
+.B \-s
+The error messages produced for
+nonexistent or unreadable files
+are suppressed
+.TP
+.BI \-e " expression\^"
+Same as a simple
+.I expression\^
+argument,
+but useful when the
+.I expression\^
+begins with a
+.B \-.
+.PP
+In all cases, the file name is output if there is more than one input file.
+If you want the filename output for a single file,
+add /dev/null to the command line.
+Care should be taken when
+using the characters
+.BR $ ,
+.BR \(** ,
+.BR [ ,
+.BR ^ ,
+\(bv,
+.BR ( ,
+.BR ) ,
+and
+.B \e
+in
+.IR expression ,
+because they are
+also meaningful to the shell.
+It is safest to enclose the
+entire
+.I expression\^
+argument in single quotes
+.BR \&\|\' \|.\|.\|.\| \' .
+.SH SEE ALSO
+ed(1),
+sed(1),
+sh(1).
+.SH DIAGNOSTICS
+Exit status is 0 if any matches are found,
+1 if none, 2 for syntax errors or inaccessible files
+(even if matches were found).
+.SH BUGS
+.br
+Lines
+are limited to 10240 characters;
+longer lines are truncated.

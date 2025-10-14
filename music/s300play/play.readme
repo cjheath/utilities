@@ -1,0 +1,34 @@
+
+This package includes a program "play" and an example script "Chopin".
+
+The program "play" is built from the music archive available from
+HPSRBKC, and it exercises the beeper with one voice.  It takes either
+command-line arguments or an input file to determine the notes to be
+played.
+
+The syntax is simple, consisting of octave and duration "switches", and
+notes to be played.  The switches do not generate notes, and their effects
+last until overridden.
+
+---------
+  
+Usage: play [ -w<len> ] <music>
+       play [ -w<len> ] -f <infile>
+
+    -w<len> sets length of whole note (default is 1000).
+
+    <music> is composed of notes (a, as, bf, b, c, cs, etc.), octaves
+	(o1 - o5), and durations (tw,tdh,th,tdq,tq,tde,te,ts,r)
+
+    <infile> can contain comments marked with %c.\n", COMMENT);
+
+    Octaves, notes and durations are case insensitive.
+
+---------
+
+If an <infile> is executable and the first line is exactly the string:
+
+   "#!/usr/contrib/bin/play -f"
+
+then it can be run by just the <infile> script name.  See "Chopin" for an
+example.

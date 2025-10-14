@@ -1,0 +1,29 @@
+.ND
+.ds ]W (c) U.S.G. Products
+.ds ]D UNIBASE Programmers Manual
+.TH INTRO VBL
+.SH DESCRIPTION
+Variable length record routines
+.PP
+The variable length record management routines provide efficient
+space utilization for files where (a) it is required to re-use the
+space freed by record deletions or (b) where variable length records
+may be required to change size at some time after initial creation,
+such as during an interactive file update.
+.PP
+Unused space in a file is typically as low as 25%
+due to the use of a buddy method;
+this method reduces storage fragmentation problems in volatile files.
+The normal buddy algorithm is improved by a proprietry method which results
+in high speed for both allocation and freeing of space.
+.PP
+Field packing may be  provided by the caller of these routines,
+or by using the Transaction Processor.
+This feature has been deliberately omitted to allow the user
+to use a packing method that is most appropriate.
+.PP
+Records are accessed by means of a "link",
+which is simply a logical record number.
+Record links are allocated consecutively from 1,
+and are never re-used after a record is deleted.
+This increases fault tolerance on index processing.

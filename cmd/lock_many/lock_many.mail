@@ -1,0 +1,20 @@
+From stefan@hpauslf Mon Sep 21 09:18 EST 1987
+From: Stefan Ziemer <stefan@hpauslf.aso.hp.oz>
+To: cjh
+Date: Mon, 21 Sep 87 9:18:38 EST
+Subject: file locking problem
+X-Mailer: Elm [version 1.5]
+
+
+
+Stefan,
+
+	The lab engineer here rewrote the example you sent to use read()
+and write(), and this cut the error rate in half.  She is quite confident
+that the rest of the problem is also in the program rather than in the 
+kernel.  She would like you folks to spend some more time verifying that the
+problem does NOT lie in the program or the interaction between processes.
+Have you been in contact with ISO/ITG?
+
+							Dale
+

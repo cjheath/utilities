@@ -1,0 +1,28 @@
+.ND
+.TH BT_ADD BTREE
+.SH NAME
+bt_add
+.SH SYNOPSIS
+.B bt_add(b,key,size)
+.br
+.B BTREE\ \ \ *b;
+.br
+.B var\ \ \ \ \ *key;
+.br
+.B int\ \ \ \ \ size;
+.br
+.SH DESCRIPTION
+Add the key into the index.
+"size" is the number of bytes in "key",
+which at present must be BTKSIZ = 20.
+If,
+according to the comparison "func"
+supplied at "bt_open" or "bt_creat" time,
+the key is equal to a key already in the Btree,
+the insertion will fail,
+and the returned value will be 0.
+Otherwise the return value is 1.
+For more information on the comparison function,
+see bt_creat(BTREE).
+The index will be locked and unlocked again if it was not locked.
+The current position is end-of-file after this call.

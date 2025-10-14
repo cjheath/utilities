@@ -1,0 +1,20 @@
+.ND
+.TH BT_THIS BTREE
+.SH NAME
+bt_this
+.SH SYNOPSIS
+.B bt_this(b,key)
+.br
+.B BTREE\ \ \ *b;
+.br
+.B var\ \ \ \ \ *key;
+.br
+.SH DESCRIPTION
+Copy the value of the key at the current position in the index
+into the callers "key".
+Return the size of the key copied back,
+or 0 if the current position is end-of-file.
+Currently,
+the size is BTKSIZ = 20 bytes.
+The index must be locked,
+or the exception E_NLOCK will be raised.

@@ -1,0 +1,877 @@
+/*
+ * A three-D view into a maze you can walk through
+ */
+
+/*
+ * Perspective scale:
+ */
+#define	M0	1
+#define	M1	73L/100
+#define	M2	58L/100
+#define	M3	48L/100
+#define	M4	40L/100
+#define	M5	35L/100
+#define	M6	31L/100
+#define	M7	28L/100
+#define	M8	25L/100
+
+/*
+ * Brightness scale:
+ */
+#define	B1	220
+#define	B2	160
+#define	B3	122
+#define	B4	92
+#define	B5	82
+#define	B6	64
+#define	B7	48
+#define	B8	30
+#define	B9	24
+#define	BP	9/8	/* Passage brightness multiplier*/
+
+/*
+ * Coin size
+ */
+#define	CoinW	100
+#define	CoinH	24
+
+#define	WALL_RED	255		/* A nice light brown colour */
+#define	WALL_GREEN	180
+#define	WALL_BLUE	100
+
+#define	PASS_RED	96		/* A blue-green colour */
+#define	PASS_GREEN	180
+#define	PASS_BLUE	200
+
+module mazewalk : ouistd
+{
+	type	Direction : enum {
+				Down,		// Y increasing
+				Left,		// X decreasing
+				Up,		// Y decreasing
+				Right		// X increasing
+			};
+		ViewT : record {
+			x, y : OuiIntegerT;	// Position
+			dir : Direction;	// Position
+		};
+
+	message	NewMaze(
+			rows, cols : OuiIntegerT;
+		);
+		GetView(
+			View : ViewT;		// Request view from here
+		);
+
+	/*
+	 * The following message says which wall segments show passages,
+	 * and how long the corridor is.
+	 */
+	message	ViewingWalls(
+			View : ViewT;
+			LeftWalls, RightWalls : array [0..7] of OuiBooleanT;
+		);
+		ViewingLength(
+			Length : OuiShortT;
+		);
+		ViewingCoins(
+			Coins : array [0..7] of OuiBooleanT;
+		);
+
+	function ColorName(r, g, b : OuiIntegerT;) : OuiStringT
+	var	hex : OuiStringT, initially "0123456789ABCDEF";
+	{
+		return "#"
+			+ OuiSubStr(hex, r/16, 1) + OuiSubStr(hex, r%16, 1)
+			+ OuiSubStr(hex, g/16, 1) + OuiSubStr(hex, g%16, 1)
+			+ OuiSubStr(hex, b/16, 1) + OuiSubStr(hex, b%16, 1);
+	}
+
+	class surface : spline(
+		Foreground := "transparent";
+	)
+	{
+		var	Bright : OuiIntegerT, initially 255;
+			Red, Green, Blue : OuiIntegerT, initially 255;
+			Distance : OuiShortT;
+
+		when constructing
+			Background := ColorName(
+					Red*Bright/255,
+					Green*Bright/255,
+					Blue*Bright/255);
+	//	when ViewingLength on form
+	//		Visible := Distance < Length;
+	}
+
+	/*
+	 * The shapes and depths mean that to show a side passage,
+	 * simply make the wall that hides it invisible.
+	 * The facing walls block off the forward tunnel at the right depth.
+	 */
+	class floor : surface(
+		Depth := 3;
+		Blue := 0;
+	);
+	class ceiling : surface(
+		Depth := 3;
+	);
+	class wall : surface(
+		Depth := 1;
+		Red := WALL_RED;
+		Green := WALL_GREEN;
+		Blue := WALL_BLUE;
+	)
+	{
+		var	Left : OuiBooleanT;
+		when ViewingWalls on form
+			if (Left)
+				Visible := LeftWalls[Distance];
+			else
+				Visible := RightWalls[Distance];
+	}
+	class leftwall : wall(Left := true;);
+	class rightwall : wall(Left := false;);
+	class passage : surface(
+		Depth := 2;
+		Red := WALL_RED;
+		Green := WALL_GREEN;
+		Blue := WALL_BLUE;
+		// Red := PASS_RED;
+		// Green := PASS_GREEN;
+		// Blue := PASS_BLUE;
+	);
+	class face : passage(	// a facing wall
+		Depth := 0;
+		Visible := false;
+	)
+	{
+		when ViewingLength on form
+		{
+			// OuiPrint("Face "+Distance+" saw length "+Length+"\n");
+			Visible := Distance == Length;
+		}
+	}
+
+	class MazeView : scene(
+		Background := "black";
+		Units := OuiUnitsPixels;
+		Width := 320;
+		Height := 360;		// 480
+		WorldCoords := {	// x1y1x2y2
+			-800,		// Left
+			-500,		// Top		// 600
+			800,		// Right
+			1300		// Bottom	// 1800
+		};
+		StretchHoriz := 1;
+		StretchVert := 1;
+	)
+	{
+		instance floor1 : floor(
+			Distance := 0;
+			Bright := B1;
+			Points := { -800*M0,1800*M0, 800*M0,1800*M0,
+				    800*M0,1800*M1, -800*M0,1800*M1 };
+		);
+		instance ceiling1 : ceiling(
+			Distance := 0;
+			Bright := B1;
+			Points := { -800*M0,-600*M0, 800*M0,-600*M0,
+				    800*M0,-600*M1, -800*M0,-600*M1 };
+		);
+		instance lwall1 : leftwall(
+			Distance := 0;
+			Bright := B1;
+			Points := { -800*M0,1800*M0, -800*M1,1800*M1,
+				    -800*M1,-600*M1, -800*M0,-600*M0 };
+		);
+		instance rwall1 : rightwall(
+			Distance := 0;
+			Bright := B1;
+			Points := { 800*M0,1800*M0, 800*M1,1800*M1,
+				    800*M1,-600*M1, 800*M0,-600*M0 };
+		);
+		instance lpass1 : passage(
+			Distance := 0;
+			Bright := B1*BP;
+			Points := { -800*M0,1800*M1, -800*M1,1800*M1,
+				    -800*M1,-600*M1, -800*M0,-600*M1 };
+		);
+		instance rpass1 : passage(
+			Distance := 0;
+			Bright := B1*BP;
+			Points := { 800*M0,1800*M1, 800*M1,1800*M1,
+				    800*M1,-600*M1, 800*M0,-600*M1 };
+		);
+
+		instance floor2 : floor(
+			Distance := 1;
+			Bright := B2;
+			Points := { -800*M1,1800*M1, 800*M1,1800*M1,
+				    800*M1,1800*M2, -800*M1,1800*M2 };
+		);
+		instance ceiling2 : ceiling(
+			Distance := 1;
+			Bright := B2;
+			Points := { -800*M1,-600*M1, 800*M1,-600*M1,
+				    800*M1,-600*M2, -800*M1,-600*M2 };
+		);
+		instance lwall2 : leftwall(
+			Distance := 1;
+			Bright := B2;
+			Points := { -800*M1,1800*M1, -800*M2,1800*M2,
+				    -800*M2,-600*M2, -800*M1,-600*M1 };
+		);
+		instance rwall2 : rightwall(
+			Distance := 1;
+			Bright := B2;
+			Points := { 800*M1,1800*M1, 800*M2,1800*M2,
+				    800*M2,-600*M2, 800*M1,-600*M1 };
+		);
+		instance lpass2 : passage(
+			Distance := 1;
+			Bright := B2*BP;
+			Points := { -800*M1,1800*M2, -800*M2,1800*M2,
+				    -800*M2,-600*M2, -800*M1,-600*M2 };
+		);
+		instance rpass2 : passage(
+			Distance := 1;
+			Bright := B2*BP;
+			Points := { 800*M1,1800*M2, 800*M2,1800*M2,
+				    800*M2,-600*M2, 800*M1,-600*M2 };
+		);
+		instance face2 : face(
+			Distance := 1;
+			Bright := B1*BP;
+			Points := { -800*M1,1800*M1, 800*M1,1800*M1,
+				    800*M1,-600*M1, -800*M1,-600*M1 };
+		);
+
+		instance floor3 : floor(
+			Distance := 2;
+			Bright := B3;
+			Points := { -800*M2,1800*M2, 800*M2,1800*M2,
+				    800*M2,1800*M3, -800*M2,1800*M3 };
+		);
+		instance ceiling3 : ceiling(
+			Distance := 2;
+			Bright := B3;
+			Points := { -800*M2,-600*M2, 800*M2,-600*M2,
+				    800*M2,-600*M3, -800*M2,-600*M3 };
+		);
+		instance lwall3 : leftwall(
+			Distance := 2;
+			Bright := B3;
+			Points := { -800*M2,1800*M2, -800*M3,1800*M3,
+				    -800*M3,-600*M3, -800*M2,-600*M2 };
+		);
+		instance rwall3 : rightwall(
+			Distance := 2;
+			Bright := B3;
+			Points := { 800*M2,1800*M2, 800*M3,1800*M3,
+				    800*M3,-600*M3, 800*M2,-600*M2 };
+		);
+		instance lpass3 : passage(
+			Distance := 2;
+			Bright := B3*BP;
+			Points := { -800*M2,1800*M3, -800*M3,1800*M3,
+				    -800*M3,-600*M3, -800*M2,-600*M3 };
+		);
+		instance rpass3 : passage(
+			Distance := 2;
+			Bright := B3*BP;
+			Points := { 800*M2,1800*M3, 800*M3,1800*M3,
+				    800*M3,-600*M3, 800*M2,-600*M3 };
+		);
+		instance face3 : face(
+			Distance := 2;
+			Bright := B2*BP;
+			Points := { -800*M2,1800*M2, 800*M2,1800*M2,
+				    800*M2,-600*M2, -800*M2,-600*M2 };
+		);
+
+		instance floor4 : floor(
+			Distance := 3;
+			Bright := B4;
+			Points := { -800*M3,1800*M3, 800*M3,1800*M3,
+				    800*M3,1800*M4, -800*M3,1800*M4 };
+		);
+		instance ceiling4 : ceiling(
+			Distance := 3;
+			Bright := B4;
+			Points := { -800*M3,-600*M3, 800*M3,-600*M3,
+				    800*M3,-600*M4, -800*M3,-600*M4 };
+		);
+		instance lwall4 : leftwall(
+			Distance := 3;
+			Bright := B4;
+			Points := { -800*M3,1800*M3, -800*M4,1800*M4,
+				    -800*M4,-600*M4, -800*M3,-600*M3 };
+		);
+		instance rwall4 : rightwall(
+			Distance := 3;
+			Bright := B4;
+			Points := { 800*M3,1800*M3, 800*M4,1800*M4,
+				    800*M4,-600*M4, 800*M3,-600*M3 };
+		);
+		instance lpass4 : passage(
+			Distance := 3;
+			Bright := B4*BP;
+			Points := { -800*M3,1800*M4, -800*M4,1800*M4,
+				    -800*M4,-600*M4, -800*M3,-600*M4 };
+		);
+		instance rpass4 : passage(
+			Distance := 3;
+			Bright := B4*BP;
+			Points := { 800*M3,1800*M4, 800*M4,1800*M4,
+				    800*M4,-600*M4, 800*M3,-600*M4 };
+		);
+		instance face4 : face(
+			Distance := 3;
+			Bright := B3*BP;
+			Points := { -800*M3,1800*M3, 800*M3,1800*M3,
+				    800*M3,-600*M3, -800*M3,-600*M3 };
+		);
+
+		instance floor5 : floor(
+			Distance := 4;
+			Bright := B5;
+			Points := { -800*M4,1800*M4, 800*M4,1800*M4,
+				    800*M4,1800*M5, -800*M4,1800*M5 };
+		);
+		instance ceiling5 : ceiling(
+			Distance := 4;
+			Bright := B5;
+			Points := { -800*M4,-600*M4, 800*M4,-600*M4,
+				    800*M4,-600*M5, -800*M4,-600*M5 };
+		);
+		instance lwall5 : leftwall(
+			Distance := 4;
+			Bright := B5;
+			Points := { -800*M4,1800*M4, -800*M5,1800*M5,
+				    -800*M5,-600*M5, -800*M4,-600*M4 };
+		);
+		instance rwall5 : rightwall(
+			Distance := 4;
+			Bright := B5;
+			Points := { 800*M4,1800*M4, 800*M5,1800*M5,
+				    800*M5,-600*M5, 800*M4,-600*M4 };
+		);
+		instance lpass5 : passage(
+			Distance := 4;
+			Bright := B5*BP;
+			Points := { -800*M4,1800*M5, -800*M5,1800*M5,
+				    -800*M5,-600*M5, -800*M4,-600*M5 };
+		);
+		instance rpass5 : passage(
+			Distance := 4;
+			Bright := B5*BP;
+			Points := { 800*M4,1800*M5, 800*M5,1800*M5,
+				    800*M5,-600*M5, 800*M4,-600*M5 };
+		);
+		instance face5 : face(
+			Distance := 4;
+			Bright := B4*BP;
+			Points := { -800*M4,1800*M4, 800*M4,1800*M4,
+				    800*M4,-600*M4, -800*M4,-600*M4 };
+		);
+
+		instance floor6 : floor(
+			Distance := 5;
+			Bright := B6;
+			Points := { -800*M5,1800*M5, 800*M5,1800*M5,
+				    800*M5,1800*M6, -800*M5,1800*M6 };
+		);
+		instance ceiling6 : ceiling(
+			Distance := 5;
+			Bright := B6;
+			Points := { -800*M5,-600*M5, 800*M5,-600*M5,
+				    800*M5,-600*M6, -800*M5,-600*M6 };
+		);
+		instance lwall6 : leftwall(
+			Distance := 5;
+			Bright := B6;
+			Points := { -800*M5,1800*M5, -800*M6,1800*M6,
+				    -800*M6,-600*M6, -800*M5,-600*M5 };
+		);
+		instance rwall6 : rightwall(
+			Distance := 5;
+			Bright := B6;
+			Points := { 800*M5,1800*M5, 800*M6,1800*M6,
+				    800*M6,-600*M6, 800*M5,-600*M5 };
+		);
+		instance lpass6 : passage(
+			Distance := 5;
+			Bright := B6*BP;
+			Points := { -800*M5,1800*M6, -800*M6,1800*M6,
+				    -800*M6,-600*M6, -800*M5,-600*M6 };
+		);
+		instance rpass6 : passage(
+			Distance := 5;
+			Bright := B6*BP;
+			Points := { 800*M5,1800*M6, 800*M6,1800*M6,
+				    800*M6,-600*M6, 800*M5,-600*M6 };
+		);
+		instance face6 : face(
+			Distance := 5;
+			Bright := B5*BP;
+			Points := { -800*M5,1800*M5, 800*M5,1800*M5,
+				    800*M5,-600*M5, -800*M5,-600*M5 };
+		);
+
+		instance floor7 : floor(
+			Distance := 6;
+			Bright := B7;
+			Points := { -800*M6,1800*M6, 800*M6,1800*M6,
+				    800*M6,1800*M7, -800*M6,1800*M7 };
+		);
+		instance ceiling7 : ceiling(
+			Distance := 6;
+			Bright := B7;
+			Points := { -800*M6,-600*M6, 800*M6,-600*M6,
+				    800*M6,-600*M7, -800*M6,-600*M7 };
+		);
+		instance lwall7 : leftwall(
+			Distance := 6;
+			Bright := B7;
+			Points := { -800*M6,1800*M6, -800*M7,1800*M7,
+				    -800*M7,-600*M7, -800*M6,-600*M6 };
+		);
+		instance rwall7 : rightwall(
+			Distance := 6;
+			Bright := B7;
+			Points := { 800*M6,1800*M6, 800*M7,1800*M7,
+				    800*M7,-600*M7, 800*M6,-600*M6 };
+		);
+		instance lpass7 : passage(
+			Distance := 6;
+			Bright := B7*BP;
+			Points := { -800*M6,1800*M7, -800*M7,1800*M7,
+				    -800*M7,-600*M7, -800*M6,-600*M7 };
+		);
+		instance rpass7 : passage(
+			Distance := 6;
+			Bright := B7*BP;
+			Points := { 800*M6,1800*M7, 800*M7,1800*M7,
+				    800*M7,-600*M7, 800*M6,-600*M7 };
+		);
+		instance face7 : face(
+			Distance := 6;
+			Bright := B6*BP;
+			Points := { -800*M6,1800*M6, 800*M6,1800*M6,
+				    800*M6,-600*M6, -800*M6,-600*M6 };
+		);
+
+		instance floor8 : floor(
+			Distance := 7;
+			Bright := B8;
+			Points := { -800*M7,1800*M7, 800*M7,1800*M7,
+				    800*M7,1800*M8, -800*M7,1800*M8 };
+		);
+		instance ceiling8 : ceiling(
+			Distance := 7;
+			Bright := B8;
+			Points := { -800*M7,-600*M7, 800*M7,-600*M7,
+				    800*M7,-600*M8, -800*M7,-600*M8 };
+		);
+		instance lwall8 : leftwall(
+			Distance := 7;
+			Bright := B8;
+			Points := { -800*M7,1800*M7, -800*M8,1800*M8,
+				    -800*M8,-600*M8, -800*M7,-600*M7 };
+		);
+		instance rwall8 : rightwall(
+			Distance := 7;
+			Bright := B8;
+			Points := { 800*M7,1800*M7, 800*M8,1800*M8,
+				    800*M8,-600*M8, 800*M7,-600*M7 };
+		);
+		instance lpass8 : passage(
+			Distance := 7;
+			Bright := B8*BP;
+			Points := { -800*M7,1800*M8, -800*M8,1800*M8,
+				    -800*M8,-600*M8, -800*M7,-600*M8 };
+		);
+		instance rpass8 : passage(
+			Distance := 7;
+			Bright := B8*BP;
+			Points := { 800*M7,1800*M8, 800*M8,1800*M8,
+				    800*M8,-600*M8, 800*M7,-600*M8 };
+		);
+		instance face8 : face(
+			Distance := 7;
+			Bright := B7*BP;
+			Points := { -800*M7,1800*M7, 800*M7,1800*M7,
+				    800*M7,-600*M7, -800*M7,-600*M7 };
+		);
+
+	}
+
+	class coin : arc(
+		Depth := 0;
+		Background := "#D0D000";
+		Foreground := "#E0E000";
+		PositionX := 0;
+	);
+
+	class CoinMazeView : MazeView
+	{
+		instance coin2 : coin(
+			PositionY := (1800*M1+1800*M2)/2;
+			RadiusMajor := CoinW*M2;
+			RadiusMinor := CoinH*M2;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[1];
+		}
+
+		instance coin3 : coin(
+			PositionY := (1800*M2+1800*M3)/2;
+			RadiusMajor := CoinW*M3;
+			RadiusMinor := CoinH*M3;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[2];
+		}
+
+		instance coin4 : coin(
+			PositionY := (1800*M3+1800*M4)/2;
+			RadiusMajor := CoinW*M4;
+			RadiusMinor := CoinH*M4;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[3];
+		}
+
+		instance coin5 : coin(
+			PositionY := (1800*M4+1800*M5)/2;
+			RadiusMajor := CoinW*M5;
+			RadiusMinor := CoinH*M5;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[4];
+		}
+
+		instance coin6 : coin(
+			PositionY := (1800*M5+1800*M6)/2;
+			RadiusMajor := CoinW*M6;
+			RadiusMinor := CoinH*M6;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[5];
+		}
+
+		instance coin7 : coin(
+			PositionY := (1800*M6+1800*M7)/2;
+			RadiusMajor := CoinW*M7;
+			RadiusMinor := CoinH*M7;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[6];
+		}
+
+		instance coin8 : coin(
+			PositionY := (1800*M7+1800*M8)/2;
+			RadiusMajor := CoinW*M8;
+			RadiusMinor := CoinH*M8;
+		)
+		{
+			when ViewingCoins on form
+				Visible := Coins[7];
+		}
+	}
+
+	message MazeSizeMsg(Width, Height : OuiIntegerT;);
+
+	instance MainF : form
+	{
+		var	MazeWidth, MazeHeight : OuiIntegerT, initially 10;
+
+		function MakeNewMaze()
+		{
+			OuiQueueMessage(
+				Self,
+				NewMaze,
+				MazeHeight,
+				MazeWidth
+			);
+		}
+
+		when MazeSizeMsg
+		{
+			MazeWidth := Width;
+			MazeHeight := Height;
+			MakeNewMaze();
+		}
+
+		instance m : menuBar
+		{
+		    instance GameB : menuBarButton(
+		    	Label := "Game";
+		    )
+		    {
+		    	instance p : pulldown
+			{
+				instance new : menuButton(
+					Y := 0;
+					Label := "New";
+					AccelLabel := "Alt-n";
+				)
+				{
+					when OuiMsgSelect
+						MakeNewMaze();
+					when '<ALT>n' on tree
+						Select();
+				}
+
+				instance sizeB : menuButton(
+					Y := 1;
+					Label := "Size...";
+					AccelLabel := "Alt-s";
+				)
+				{
+					when OuiMsgSelect
+						SizeF.Visible := true;
+					when '<ALT>s' on tree
+						Select();
+				}
+
+				instance s : horizontalSep(Y := 10;);
+				instance quit : menuButton(
+					Y := 11;
+					Label := "Quit";
+					AccelLabel := "Alt-q";
+				)
+				{
+					when OuiMsgSelect
+						OuiQueueMessage(
+							Self,
+							OuiMsgClose
+						);
+					when '<ALT>q' on tree
+						Select();
+				}
+			}
+		    }
+
+		    instance MoveB : menuBarButton(
+			X := 1;
+		    	Label := "Move";
+		    )
+		    {
+		    	instance p : pulldown
+			{
+				instance Forward : menuButton(
+					Y := 0;
+					Label := "Forward";
+					AccelLabel := "Up";
+				)
+				{
+					when OuiMsgSelect
+						OuiQueueMessage(MainF, KeyUp);
+				}
+				instance Left : menuButton(
+					Y := 1;
+					Label := "Turn Left";
+					AccelLabel := "Left";
+				)
+				{
+					when OuiMsgSelect
+						OuiQueueMessage(MainF, KeyLeft);
+				}
+				instance Right : menuButton(
+					Y := 2;
+					Label := "Turn Right";
+					AccelLabel := "Right";
+				)
+				{
+					when OuiMsgSelect
+						OuiQueueMessage(MainF, KeyRight);
+				}
+				instance Turn : menuButton(
+					Y := 3;
+					Label := "Turn Around";
+					AccelLabel := "Down";
+				)
+				{
+					when OuiMsgSelect
+						OuiQueueMessage(MainF, KeyDown);
+				}
+			}
+		    }
+		}
+
+		instance maze : CoinMazeView
+		{
+			var	view : ViewT, initially { 0, 0, Down };
+
+			when constructing
+				MakeNewMaze();
+
+			function AskView()
+			{
+				OuiQueueMessage(Self, GetView, view);
+			}
+
+			when ViewingWalls on form
+				view := View;
+			when KeyUp on form
+			{
+				if (face2.Visible)
+				{
+					Beep();
+					return true;	// Can't move
+				}
+
+				// Move one space
+				if (view.dir == Down)
+					view.y := view.y+1;
+				else if (view.dir == Left)
+					view.x := view.x-1;
+				else if (view.dir == Up)
+					view.y := view.y-1;
+				else if (view.dir == Right)
+					view.x := view.x+1;
+				AskView();
+			}
+			when KeyLeft on form		// Anticlockwise
+			{
+				if (view.dir == Down)
+					view.dir := Right;
+				else
+					view.dir := view.dir-1;
+				AskView();
+			}
+			when KeyRight on form		// Clockwise
+			{
+				if (view.dir == Right)
+					view.dir := Down;
+				else
+					view.dir := view.dir+1;
+				AskView();
+			}
+			when KeyDown on form		// Turn around
+			{
+				if (view.dir >= Up)
+					view.dir := view.dir-2;
+				else
+					view.dir := view.dir+2;
+				AskView();
+			}
+		}
+
+		instance pos : scene(
+			X := 1;
+			WorldCoords := { 0, 0, 100, 100 };
+			Height := 100;
+			Width := 100;
+		)
+		{
+			instance p : spline(
+				Points := { 0,0, 5,10, 10,0 };
+				Background := "red";
+				Foreground := "transparent";
+			)
+			{
+				when ViewingWalls on form
+				{
+					PositionX := View.x*10;
+					PositionY := View.y*10;
+					if (View.dir == Down)
+						Points := { 0,0, 5,10, 10,0 };
+					else if (View.dir == Left)
+						Points := { 10,0, 0,5, 10,10 };
+					else if (View.dir == Up)
+						Points := { 0,10, 5,0, 10,10 };
+					else if (View.dir == Right)
+						Points := { 0,0, 10,5, 0,10 };
+				}
+			}
+			when NewMaze on form
+			{
+				WorldCoords[2] := cols*10;
+				WorldCoords[3] := rows*10;
+				Width := cols*10;
+				Height := rows*10;
+				return false;
+			}
+		}
+	}
+
+	instance SizeF : form(
+		Title := "Set Maze Size";
+		Modal := OuiApplicationModal;
+		Visible := false;
+		X := 50;
+		Y := 50;
+		PlacementPolicy := OuiPlaceByPercentages;
+	)
+	{
+		instance wL : label(
+			X := 0; Y := 0; AlignHoriz := OuiAlignMaximum;
+			Label := "Width";
+		);
+		instance w : editText(
+			X := 1; Y := 0;
+			MinChars := 3;
+		);
+		instance hL : label(
+			X := 0; Y := 1; AlignHoriz := OuiAlignMaximum;
+			Label := "Height";
+		);
+		instance h : editText(
+			X := 1; Y := 1;
+			MinChars := 3;
+		);
+		instance okB : pushButton(
+			X := 0; Y := 2;
+			Label := "Ok";
+			MinChars := 4;
+			IsDefault := true;
+		)
+		{
+			when OuiMsgSelect
+			{
+				OuiPrint("w.Value="+(0+w.Value)+", h.Value="+(0+h.Value)+"\n");
+				if (0+w.Value < 4 or 0+h.Value < 4)
+				{
+					Beep();
+					return true;
+				}
+				OuiQueueMessage(
+					MainF,
+					MazeSizeMsg,
+					w.Value,
+					h.Value
+				);
+				SizeF.Visible := false;
+			}
+		}
+
+		instance cancelB : pushButton(
+			X := 1; Y := 2;
+			Label := "Cancel";
+		)
+		{
+			when OuiMsgSelect
+				SizeF.Visible := false;
+			when '^[' on form
+				Select();
+			when KeyCancel on form
+				Select();
+		}
+
+		when OuiMsgVisible
+		{
+			w.Value := MainF.MazeWidth;
+			h.Value := MainF.MazeHeight;
+		}
+	}
+}

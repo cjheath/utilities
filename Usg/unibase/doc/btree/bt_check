@@ -1,0 +1,19 @@
+.ND
+.TH BT_CHECK BTREE
+.SH NAME
+bt_check
+.SH SYNOPSIS
+.B bt_check(name,func)
+.br
+.B char\ \ \ \ *name;
+.br
+.B int\ \ \ \ \ (*func)();
+.br
+.SH DESCRIPTION
+Check the index "name".bt,
+using "func" for comparisons as in bt_creat.
+Return 1 = OK,
+0 = Bad.
+The index must be rebuilt BY THE CALLER if this fails.
+.SH BUGS
+This routine doesn't exist yet.

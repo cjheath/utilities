@@ -1,0 +1,35 @@
+.ND
+.TH BT_CREAT BTREE
+.SH NAME
+bt_creat
+.SH SYNOPSIS
+.B BTREE *
+.br
+.B bt_creat(name,func)
+.br
+.B char\ \ \ \ *name;
+.br
+.B int\ \ \ \ \ (*func)();
+.br
+.SH DESCRIPTION
+Create and open an index called "name"\.bt.
+Use func for comparisons between keys.
+func is called like
+.br
+func(key1,key2,size1,size2);
+.br
+and should return less than,
+equal to or greater than 0
+to indicate key1 < key2,
+key1 == key2,
+key1 > key2 resp.
+Currently,
+both sizes are BTKSIZ = 20.
+.PP
+Note that this function defines the ordering
+and key uniqueness constraints of the index,
+so to maintain the consistency of the index it must NEVER change.
+If a change is required,
+the index must be rebuilt.
+.PP
+An exception is raised on creation error.

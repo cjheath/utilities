@@ -1,0 +1,16 @@
+.ND
+.TH VL_USE VBL
+.SH NAME
+vl_use
+.SH SYNOPSIS
+.B vl_use(v,used,total)
+.br
+.B VFILE   *v;
+.br
+.B long    *used;
+.br
+.B long    *total;
+.br
+.SH DESCRIPTION
+.PP
+Return the file usage statistics in bytes in "used" and "total".

@@ -1,0 +1,48 @@
+.TH \fBWOT\fR 1
+.ad
+.SH NAME
+design \- a unibase database
+.SH SYNOPSIS
+design [\-f] database-name
+.SH DESCRIPTION
+\fBWOT\fR is an interactive data base having multiple key fields that will
+enable the user to store and retrieve information.
+The design program is used to paint a unibase screen,
+that will be used for data entry and retrival by \fBWOT\fR.
+.PP
+The \fBdesign\fR program allows a screen to be made from a number elements
+consisting of,
+text and fields.
+The text items are used as prompts and provide helpful user information as
+to the contents of fields.
+There are two classes of fields,
+non-keyed and keyed.
+.PP
+The non-keyed fields are used for data that will not be directly searched for.
+\fBWOT\fR will not provide special indicies
+to help search for data stored in a non-keyed field.
+.PP
+The keyed fields provided by \fBWOT\fR are from the following index types:
+.in +5
+.IP "Simple" 10
+The initial 20 most significant characters from the field are used as the index.
+Significant characters are considered to be alpha-numeric,
+but does not include punctuation or space characters.
+.IP "Word" 10
+Each significant word of the field is indexed,
+allowing the retrieval of this data by selecting any word from this field.
+A significant word is one that is greater than 2 characters long.
+.IP "Phonetic" 10
+Each significant word of the field is indexed,
+but in a way that allows the retrieval of the data
+selected by what the word sounds like.
+This is useful when the correct spelling is not known.
+.in -5
+.PP
+This should allow the user to retrieve the information wanted with a
+minimum amount of data supplied by the user.
+Commands to \fBdesign\fR are:
+.PP
+The environment variable \fBWOT\fR
+can be used to overide the name of the data base to be accessed.
+The default value for the data base search is ".phone".

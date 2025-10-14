@@ -1,0 +1,18 @@
+Interactive Spelling correction for test files
+Written by Clifford Heath in 1987.
+
+If we have W words, and each word were used to generate H hash functions,
+and we have a hash table being an array of N bits.
+
+The maximum bit density is D = W*H/N,
+and the chances of a false hit is less than 1/(D^H).
+
+Optimal number of hash functions = (.687 * Nbits)/NWORDS
+
+Example:
+
+A hash table for 47816 words at various sizes:
+
+11 hash functions for 100Kb array
+15  "	   "	   "  131072 byte array
+45 hash functions for 383000 byte array

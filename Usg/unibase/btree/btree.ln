@@ -1,0 +1,16 @@
+#include	"unibase.h"
+#include	"../h/bt.h"
+
+/*ARGSUSED*/		bt_add(b,ky,size) BTREE	*b; var	*ky; { return 1;}
+/*ARGSUSED*/		bt_check(b) BTREE *b; {return 1;}
+/*ARGSUSED*/		bt_close(b) BTREE *b; { ;}
+/*ARGSUSED*/	BTREE * bt_creat(name,cmp) char *name; int (*cmp)(); { BTREE b; return &b;}
+/*ARGSUSED*/		bt_delete(b) BTREE *b; { return 1;}
+/*ARGSUSED*/		bt_find(b,key,size) BTREE *b; var *key; { return 1;}
+/*ARGSUSED*/		bt_lock(b) BTREE *b; { ;}
+/*ARGSUSED*/		bt_next(b) BTREE *b; { ;}
+/*ARGSUSED*/	BTREE * bt_open(name,cmp) char *name; int (*cmp)(); { BTREE b; return &b;}
+/*ARGSUSED*/		bt_prev(b) BTREE *b; { ;}
+/*ARGSUSED*/		bt_struct(b,dspla) BTREE *b; int (*dspla)(); {;}
+/*ARGSUSED*/		bt_this(b,key) BTREE *b; var *key; { return 1;}
+/*ARGSUSED*/		bt_ulock(b) BTREE *b; { ;}

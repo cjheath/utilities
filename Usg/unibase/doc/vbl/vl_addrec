@@ -1,0 +1,20 @@
+.ND
+.TH VL_ADDREC VBL
+.SH NAME
+vl_addrec
+.SH SYNOPSIS
+.B link
+.br
+.B vl_addrec(v,data,size)
+.br
+.B VFILE   *v;
+.br
+.B var     *data;
+.br
+.B unsigned size;
+.br
+.SH DESCRIPTION
+.PP
+Add a new record into a VFILE.
+"Size" bytes are written from "data".
+The new record link is returned for updating indices.

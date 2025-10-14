@@ -1,0 +1,21 @@
+.ND
+.TH BT_OPEN BTREE
+.SH NAME
+bt_open
+.SH SYNOPSIS
+.B BTREE *
+.br
+.B bt_open(name,func)
+.br
+.B char\ \ \ \ *name;
+.br
+.B int\ \ \ \ \ (*func)();
+.br
+.SH DESCRIPTION
+Open the index called "name".bt,
+using "func" for key comparisons.
+If the file is read-only,
+the index is opened read-only.
+An exception is raised if this fails.
+.SH BUGS
+Read-only indices are not yet supported.

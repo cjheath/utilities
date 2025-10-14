@@ -1,0 +1,123 @@
+.ND
+.ds ]W (c) U.S.G. Products
+.ds ]D UNIBASE Programmers Manual
+.TH INTRO DB
+.SH NAME
+Database Support Library
+.SH DESCRIPTION
+The database support library provides error (exception) handling
+routines and other routines of general utility.
+.SH EXCEPTIONS
+In a database environment some form of multi-level
+error catching and recovery is essential.
+Subroutines cannot afford to terminate the entire program
+when a serious error is encountered,
+since files may be locked and crucial updates may be incomplete.
+The exception mechanism provides a multi-level catching
+and cleanup facility which integrates well with the 'C'
+language without any additions or preprocessors.
+The usual approach to error handling is for the function
+to return an error code.
+This usually results in two kinds of malpractice:
+.br
+1) Error conditions are ignored completely, or
+.br
+2) Error detection and recovery code is spread throughout
+the entire source code,
+with consequent maintenance and readability problems.
+.PP
+Using the exception mechanism,
+the default operation on an error condition
+is production of a suitable message,
+followed by program termination.
+.PP
+Exceptions may be "raised" by using the function call
+.PP
+raise(Exceptioncode,Object);
+.PP
+The "raise" call never returns.
+The "Object" is the name
+(as an ASCII string)
+of the object over which the exception was raised,
+for example the name of the file on which an error occurred.
+Whenever possible,
+the name of the object is included in the raise call.
+It is also included as part of the program termination message,
+if the exception results in termination.
+.PP
+Exception codes are arranged into groups;
+there are two groups defined in the file "unibase\.h".
+These are:
+.sp
+1) The I/O and file errors that are reported by the 'C'
+library or the operating system.
+.br
+2) Errors that are raised by the Users Support Group packages.
+.PP
+The user may define additional groups of exceptions
+by providing an header file defining the names of the exceptions
+and a list of the messages to be produced when the exceptions cause
+program termination.
+The group name must be defined to be an integer 
+between 5 and 31 inclusive,
+like:
+.PP
+#define	ERRCLASS 5
+.PP
+The exception names are then defined:
+.PP
+#define	E_CODE	class(ERRCLASS,NUMBER)
+.PP
+NUMBER is an non-negative integer that is the number of the exception
+within the class.
+.PP
+The list of messages is defined as follows:
+.br
+.nf
+char	*exceptionmessages[] = {
+	"Exception 0",
+	"Exception 1",
+	. . .
+};
+.fi
+.PP
+During program initialization,
+the message list must be installed with a call like the following:
+.sp
+ex_group(ERRCLASS,exceptionmessages);
+.PP
+Exception handlers may be inserted anywhere
+in the source code,
+and have the following form:
+.sp
+.nf
+	when {
+	noexception:
+		Normal processing
+		break;		/* No error occured */
+
+	exception E_NOFILE:
+		/* Raise a different exception over the same object */
+		raise(E_ABORT,(char *)0);
+		/* No return */
+
+	exception E_IO:
+		Recovery code
+		.......
+		break;		/* The error condition has been fixed */
+	
+	others:
+		raise(AGAIN);	/* Raise unknown exception to next level */
+		/* No return */
+	} endwhen;
+.fi
+.PP
+Here are a few rules for exception handlers:
+.br
+1) Exception handlers must always have an "others" section.
+.br
+2) The "return" statement may not be used inside an exception handler.
+Use
+.B break;,
+and return from after the
+.B endwhen;.

@@ -1,0 +1,24 @@
+.ND
+.TH VL_CREAT VBL
+.SH NAME
+vl_creat
+.SH SYNOPSIS
+.B VFILE *
+.br
+.B vl_creat(name,incr)
+.br
+.B char    *name;
+.br
+.B int     incr;
+.br
+.DE
+.SH DESCRIPTION
+.PP
+Create and open a new variable length file.
+Any existing file is deleted.
+The allocation increment is "incr";
+this should be as large as space allows.
+All records will be binary power multiples
+of this size in real storage.
+The actual files created are called name."dta" and name."lnk".
+The VFILE pointer returned is used in subsequent calls.

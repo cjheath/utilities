@@ -1,0 +1,206 @@
+Mnls	/src/wim/wim/nls.c	/^main()$/
+Mtrie	/src/wim/wim/trie.c	/^main()$/
+Mvwim	vwim.c	/^main(argc, argv)$/
+WimAClear	/src/wim/wim/aclear.c	/^WimAClear(w, line, col, lto, cto)$/
+WimAScroll	/src/wim/wim/ascroll.c	/^WimAScroll(w, line, col, lto, cto, lines, cols)$/
+WimAdd	/src/wim/wim/add.c	/^WimAdd(w, str, len)$/
+WimBell	/src/wim/wim/bell.c	/^WimBell()$/
+WimBox	/src/wim/wim/box.c	/^WimBox(w, line, col, lto, cto, type, pen)$/
+WimCap	/src/wim/wim/init.c	/^WimCap(cap)$/
+WimChPen	/src/wim/wim/chpen.c	/^WimChPen(w, pen, len)$/
+WimClear	/src/wim/wim/aclear.c	/^WimClear(w)$/
+WimCreate	/src/wim/wim/create.c	/^WimCreate(lines, cols, label)$/
+WimDestroy	/src/wim/wim/create.c	/^WimDestroy(w)$/
+WimEnd	/src/wim/wim/wim.c	/^WimEnd(base)$/
+WimFlash	/src/wim/wim/bell.c	/^WimFlash()$/
+WimFlush	/src/wim/wim/buf.c	/^WimFlush()$/
+WimFront	/src/wim/wim/create.c	/^WimFront(w)$/
+WimHide	/src/wim/wim/create.c	/^WimHide(w)$/
+WimIFlush	/src/wim/wim/kb.c	/^WimIFlush()$/
+WimInit	/src/wim/wim/wim.c	/^WimInit(termtype, infd, outfd)$/
+WimInsWant	/src/wim/wim/kb.c	/^WimInsWant(on)$/
+WimKBLock	/src/wim/wim/kb.c	/^WimKBLock()$/
+WimKLabel	/src/wim/wim/keys.c	/^WimKLabel(w, i, label)$/
+WimKey	/src/wim/wim/kb.c	/^WimKey()$/
+WimKeys	/src/wim/wim/keys.c	/^WimKeys(w)$/
+WimLabel	/src/wim/wim/create.c	/^WimLabel(w, label)$/
+WimMove	/src/wim/wim/move.c	/^WimMove(w, line, col)$/
+WimOffset	/src/wim/wim/create.c	/^WimOffset(w, line, col)$/
+WimPen	/src/wim/wim/pen.c	/^WimPen(w, pen)$/
+WimPrint	/src/wim/wim/scr.c	/^WimPrint(to_slave)$/
+WimPushBack	/src/wim/wim/kb.c	/^WimPushBack(c)$/
+WimRead	/src/wim/wim/read.c	/^WimRead(w, line, col, data, len, flags, pen, ccol,/
+WimRedraw	/src/wim/wim/wim.c	/^WimRedraw(w)$/
+WimResume	/src/wim/wim/init.c	/^WimResume(base)$/
+WimSAdd	/src/wim/wim/add.c	/^WimSAdd(w, str)$/
+WimSPClose	/src/wim/wim/slave.c	/^WimSPClose()$/
+WimSPOpen	/src/wim/wim/slave.c	/^WimSPOpen()$/
+WimSPWrite	/src/wim/wim/slave.c	/^WimSPWrite(buffer, length)$/
+WimScript	/src/wim/wim/kb.c	/^WimScript(path)$/
+WimScroll	/src/wim/wim/ascroll.c	/^WimScroll(w, line, lto, lines)$/
+WimSetCap	/src/wim/wim/init.c	/^WimSetCap(cap, value)$/
+WimSetErrFn	/src/wim/wim/error.c	/^WimSetErrFn(fn)$/
+WimShowing	/src/wim/wim/create.c	/^WimShowing(line, col)$/
+WimSize	/src/wim/wim/create.c	/^WimSize(w, lines, cols)$/
+WimSkipEnd	/src/wim/wim/kb.c	/^WimSkipEnd()$/
+WimSuspend	/src/wim/wim/init.c	/^WimSuspend(base)$/
+WimSynchronise	/src/wim/wim/kb.c	/^WimSynchronise()$/
+WimTimer	/src/wim/wim/kb.c	/^WimTimer(time, fromnow)$/
+WimViewPort	/src/wim/wim/create.c	/^WimViewPort(w, line, col, lines, cols, border, bpe/
+WimbAClear	/src/wim/wim/baclear.c	/^WimbAClear(line, col, lto, cto)$/
+WimbAdd	/src/wim/wim/badd.c	/^WimbAdd(str, len, dp)$/
+WimbEnd	/src/wim/wim/init.c	/^WimbEnd()$/
+WimbGetModes	/src/wim/wim/init.c	/^WimbGetModes()$/
+WimbGetc	/src/wim/wim/kb.c	/^WimbGetc()$/
+WimbHideLabels	/src/wim/wim/labels.c	/^WimbHideLabels()$/
+WimbIAdd	/src/wim/wim/add.c	/^WimbIAdd(line, col, data, len)$/
+WimbIClear	/src/wim/wim/baclear.c	/^WimbIClear(line, col, lto, cto)$/
+WimbInit	/src/wim/wim/init.c	/^WimbInit(ttype)$/
+WimbKBInit	/src/wim/wim/kb.c	/^WimbKBInit()$/
+WimbKDraw	/src/wim/wim/labels.c	/^WimbKDraw()$/
+WimbKLabel	/src/wim/wim/labels.c	/^WimbKLabel(i)$/
+WimbKdrawAll	/src/wim/wim/labels.c	/^WimbKdrawAll()$/
+WimbLMap	/src/wim/wim/init.c	/^WimbLMap(ch)$/
+WimbMove	/src/wim/wim/bmove.c	/^WimbMove(line, col)$/
+WimbOutc	/src/wim/wim/badd.c	/^WimbOutc(c)$/
+WimbOverlay	/src/wim/wim/init.c	/^WimbOverlay(cp, ch)$/
+WimbP_NONE	/src/wim/wim/bmove.c	/^WimbP_NONE()$/
+WimbProcessLine	/src/wim/wim/reade.c	/^WimbProcessLine(w, old, new, len, count, flags, at/
+WimbPutc	/src/wim/wim/buf.c	/^WimbPutc(c)$/
+WimbRMove	/src/wim/wim/rmove.c	/^WimbRMove()$/
+WimbReadLine	/src/wim/wim/reade.c	/^WimbReadLine(s, max)$/
+WimbRedraw	/src/wim/wim/redraw.c	/^WimbRedraw()$/
+WimbResetModes	/src/wim/wim/init.c	/^WimbResetModes()$/
+WimbRputc	/src/wim/wim/buf.c	/^WimbRputc(c)$/
+WimbScroll	/src/wim/wim/scroll.c	/^WimbScroll(line, lto, lines)$/
+WimbSetModes	/src/wim/wim/init.c	/^WimbSetModes(echo)$/
+WimbSeta	/src/wim/wim/seta.c	/^WimbSeta(p)$/
+WimbShowLabels	/src/wim/wim/labels.c	/^WimbShowLabels()$/
+WimbSkipEnd	/src/wim/wim/kb.c	/^WimbSkipEnd()$/
+WimbSyncLabels	/src/wim/wim/kb.c	/^WimbSyncLabels()$/
+WimbTCap	/src/wim/wim/init.c	/^WimbTCap(ttype)$/
+WimbTParms	/src/wim/wim/init.c	/^WimbTParms(cp)$/
+WimiBChar	/src/wim/wim/create.c	/^WimiBChar(w, line, col)$/
+WimiCloseSharedFile	/src/wim/wim/mpescrpt.c	/^WimiCloseSharedFile(fd, domain)$/
+WimiEndInsert	/src/wim/wim/reade.c	/^#define	WimiEndInsert()	(display->insmode ? WimiFo/
+WimiFChPen	/src/wim/wim/reade.c	/^WimiFChPen(w, pen, len)$/
+WimiFend	/src/wim/wim/reade.c	/^WimiFend()$/
+WimiForceEndInsert	/src/wim/wim/reade.c	/^#define	WimiForceEndInsert()	(tput1r(exit_insertch/
+WimiForm	/src/wim/wim/reade.c	/^WimiForm()$/
+WimiFreeWin	/src/wim/wim/create.c	/^WimiFreeWin(w)$/
+WimiInsertMode	/src/wim/wim/reade.c	/^#define	WimiInsertMode()	(!display->insmode ? wim_/
+WimiKRedraw	/src/wim/wim/labels.c	/^WimiKRedraw()$/
+WimiOpenSharedFile	/src/wim/wim/mpescrpt.c	/^WimiOpenSharedFile(name, mode, recsize, rtype, fty/
+WimiReveal	/src/wim/wim/create.c	/^WimiReveal(w, line, col)$/
+WimiSharedRead	/src/wim/wim/mpescrpt.c	/^WimiSharedRead(fd, buf, len)$/
+WimiSharedWrite	/src/wim/wim/mpescrpt.c	/^WimiSharedWrite(fd, buf, len)$/
+WimiTermend	/src/wim/wim/init.c	/^WimiTermend()$/
+WimiUnder	/src/wim/wim/create.c	/^WimiUnder(w)$/
+WimiUpdate	/src/wim/wim/add.c	/^WimiUpdate(w, line, col, len)$/
+WimiVClear	/src/wim/wim/add.c	/^WimiVClear(wnum, line, col, len)$/
+_cost_fn	/src/wim/wim/rmove.c	/^_cost_fn(str, affcnt)$/
+_countchar	/src/wim/wim/rmove.c	/^_countchar(ch)$/
+_loc_down	/src/wim/wim/rmove.c	/^_loc_down(oline, nline, domotion, col)$/
+_loc_left	/src/wim/wim/rmove.c	/^_loc_left(ocol, ncol, domotion)$/
+_loc_right	/src/wim/wim/rmove.c	/^_loc_right(ocol, ncol, domotion, line)$/
+_loc_up	/src/wim/wim/rmove.c	/^_loc_up(oline, nline, domotion)$/
+abs	/src/wim/wim/ascroll.c	/^#define	abs(a)	((a)<0?-(a):(a))$/
+bell	/src/wim/wim/scr.c	/^bell()$/
+catchalarm	vwim.c	/^catchalarm()$/
+clear	/src/wim/wim/create.c	/^#define	clear(n)	(wnums[(n)\/BitsInShort] &= ~(01 </
+cremate	vwim.c	/^cremate(j)$/
+ctrace	vwim.c	/^ctrace()$/
+default_err	/src/wim/wim/error.c	/^default_err()$/
+do_output	vwim.c	/^do_output(j)$/
+do_right	/src/wim/wim/rmove.c	/^do_right(line, col, cto)$/
+echo_off	/src/wim/wim/scr.c	/^echo_off()$/
+echo_on	/src/wim/wim/scr.c	/^echo_on()$/
+flush	/src/wim/wim/box.c	/^#define	flush()	(WimMvAdd(w, line, col-(bp-buf), b/
+funeral	vwim.c	/^funeral()$/
+getpty	vwim.c	/^getpty(openmode, mastername)$/
+hard_1st_of_2	/src/wim/wim/reade.c	/^hard_1st_of_2(buf, pos)$/
+hline	/src/wim/wim/box.c	/^hline(w, line, col, cto, type)$/
+holdsigs	vwim.c	/^holdsigs()$/
+init_costs	/src/wim/wim/rmove.c	/^init_costs()$/
+is_attr_set_at	/src/wim/wim/macros.c	/^is_attr_set_at(l, c)$/
+is_first	/src/wim/wim/read.c	/^#define		is_first(c)	(is_first_set_at(w, line, c))/
+is_first_set_at	/src/wim/wim/macros.c	/^is_first_set_at(w, l, c)$/
+is_first_set_here	/src/wim/wim/macros.c	/^is_first_set_here(w)$/
+is_second	/src/wim/wim/read.c	/^#define		is_second(c)	(c && is_first_set_at(w, lin/
+isset	/src/wim/wim/create.c	/^#define	isset(n)	(wnums[(n)\/BitsInShort] & 01 << (/
+kb	/src/wim/wim/scr.c	/^kb()$/
+key_to_job	vwim.c	/^key_to_job(j, c)$/
+kill_all	vwim.c	/^kill_all()$/
+make_job	vwim.c	/^make_job(cmd)$/
+make_system_job	vwim.c	/^make_system_job()$/
+message	vwim.c	/^message(a, b, c, d, e, f)$/
+mvstr	/src/wim/wim/read.c	/^mvstr(from, to, len)$/
+newattr	/src/wim/wim/scr.c	/^#define		newattr(x)	(x == OLD_A_END ? P_NONE : x)$/
+newwin	vwim.c	/^newwin()$/
+next_job	vwim.c	/^next_job(sj)$/
+nextc	/src/wim/wim/badd.c	/^#define	nextc()		(str ? (str++, 0) : (dp++, 0))$/
+nl_inittb	/src/wim/wim/nls.c	/^nl_inittb()$/
+nl_ok	/src/wim/wim/rmove.c	/^#define	nl_ok()		(display->ioctlfd >= 0)$/
+output	vwim.c	/^output(j, c)$/
+overlay	/src/wim/wim/box.c	/^#define	overlay(w, l, c, ch)	(ovtemp = WimbOverlay/
+run	vwim.c	/^run()$/
+scr_add	/src/wim/wim/scr.c	/^void	$/
+scr_aint	/src/wim/wim/scr_arep.c	/^scr_aint(str)$/
+scr_arep	/src/wim/wim/scr_arep.c	/^scr_arep(attrib)$/
+scr_attr	/src/wim/wim/scr.c	/^void	$/
+scr_bclear	/src/wim/wim/scr.c	/^void	$/
+scr_box	/src/wim/wim/scr.c	/^void	$/
+scr_cap	/src/wim/wim/scr.c	/^scr_cap(cap)$/
+scr_cattr	/src/wim/wim/scr.c	/^void	$/
+scr_cbyte	/src/wim/wim/scr.c	/^scr_cbyte(line, col)$/
+scr_clear	/src/wim/wim/scr.c	/^void	$/
+scr_end	/src/wim/wim/scr.c	/^void	$/
+scr_flag	/src/wim/wim/scr.c	/^int	$/
+scr_flush	/src/wim/wim/scr.c	/^void	$/
+scr_geta	/src/wim/wim/scr.c	/^scr_geta()$/
+scr_getklabel	/src/wim/wim/scr.c	/^scr_getklabel(num)$/
+scr_getlc	/src/wim/wim/scr.c	/^void	$/
+scr_hscroll	/src/wim/wim/scr.c	/^void	$/
+scr_iflush	/src/wim/wim/scr.c	/^scr_iflush()$/
+scr_in	/src/wim/wim/scr.c	/^scr_in(line, col, ap)$/
+scr_init	/src/wim/wim/scr.c	/^void	$/
+scr_kblock	/src/wim/wim/scr.c	/^scr_kblock()$/
+scr_kredraw	/src/wim/wim/scr.c	/^void	$/
+scr_lclear	/src/wim/wim/scr.c	/^void	$/
+scr_ldmap	/src/wim/wim/scr.c	/^scr_ldmap(c)$/
+scr_lines	/src/wim/wim/scr.c	/^void	$/
+scr_lmode	/src/wim/wim/scr.c	/^scr_lmode(on)$/
+scr_lost	/src/wim/wim/scr.c	/^scr_lost()$/
+scr_lsave	/src/wim/wim/scr.c	/^void	$/
+scr_move	/src/wim/wim/scr.c	/^void	$/
+scr_read	/src/wim/wim/scr_read.c	/^scr_read(line, col, data, len, flags, attr, ccol, /
+scr_redraw	/src/wim/wim/scr.c	/^void	$/
+scr_scroll	/src/wim/wim/scr.c	/^void	$/
+scr_skipend	/src/wim/wim/scr.c	/^scr_skipend()$/
+scr_timer	/src/wim/wim/scr.c	/^scr_timer(time, flags)$/
+set	/src/wim/wim/create.c	/^#define	set(n)		(wnums[(n)\/BitsInShort] |= 01 << (/
+set_attr_at	/src/wim/wim/macros.c	/^set_attr_at(l, c)$/
+set_first_at	/src/wim/wim/macros.c	/^set_first_at(w, l, c)	$/
+set_first_here	/src/wim/wim/macros.c	/^set_first_here(w)	$/
+set_key_label	/src/wim/wim/scr.c	/^void	$/
+set_kon	/src/wim/wim/scr.c	/^void	$/
+sig_tstp	/src/wim/wim/init.c	/^sig_tstp()$/
+sigmask	vwim.c	/^#define	sigmask(signo)	(1L<<(signo-1))$/
+status	vwim.c	/^status(j)$/
+status_info	/src/wim/wim/mpescrpt.c	/^#define	status_info(i) (((i >> 16) & 0xffff) - 0x1/
+system_cmd	vwim.c	/^system_cmd(c)$/
+tab	/src/wim/wim/trie.c	/^tab(n)$/
+trie_dump	/src/wim/wim/trie.c	/^trie_dump(tp, lev)$/
+trie_insert	/src/wim/wim/trie.c	/^trie_insert(tp, key, val)$/
+trie_set	/src/wim/wim/trie.c	/^trie_set(tp, key, ptr)$/
+trie_snode	/src/wim/wim/macros.c	/^trie_snode(tp, key)$/
+unholdsigs	vwim.c	/^unholdsigs()$/
+unset_attr_at	/src/wim/wim/macros.c	/^unset_attr_at(l, c)$/
+unset_first_at	/src/wim/wim/macros.c	/^unset_first_at(w, l, c)$/
+unset_first_here	/src/wim/wim/macros.c	/^unset_first_here(w)	$/
+utmi_read	/src/wim/wim/scr_read.c	/^utmi_read(line, col, data, len, flags, attr, ccol,/
+vline	/src/wim/wim/box.c	/^vline(w, col, line, lto, type)$/
+wantc	/src/wim/wim/badd.c	/^#define	wantc()		(str ? *str : dp->c)$/
+wantp	/src/wim/wim/badd.c	/^#define	wantp()		(str						       \\$/
+wchatat	/src/wim/wim/macros.c	/^wchatat(w, l, c)$/
+wim_icf	/src/wim/wim/reade.c	/^#define	wim_icf()	(tput1r(enter_insertchar_mode), /

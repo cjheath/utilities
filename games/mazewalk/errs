@@ -1,0 +1,10 @@
+ouimkdct mazewalk.oui 120
+cpp -P mazewalk.opp > mazewalk.opl
+OUIDICTPATH=.:%X ouicomp -d mazewalk.oui  -C -i mazewalk.opl
+OUIDICTPATH=.:%X ouihdrgn -n mazewalk
+rm -f mazewalk.opl
+g++ -Wall -g -I/src/forms/linux/inst/include -c mazewalk.cxx
+g++ -c maze.cxx
+g++ -Wall -g -I/src/forms/linux/inst/include -o mazewalk mazewalk.o maze.o -L/src/forms/linux/inst/lib -louic -lapi -lnpis -ldoo -lice -lage -lopc -lmsg -ltyp -ldim -lmeq -lodh -losa -ltool -lhsh -ltrc -ldbg -lmis -lptg -lutl -lxo -lxpt -L/usr/local/swim/lib -L/usr/X11/lib -lXm -lXpm -lXext -lXt -lX11 -lm -ldl
+5.79user 1.98system 0:24.00elapsed 32%CPU (0avgtext+0avgdata 0maxresident)k
+0inputs+0outputs (0major+0minor)pagefaults 0swaps

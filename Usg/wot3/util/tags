@@ -1,0 +1,142 @@
+BG	video.h	/^#define	BG(x)	(x<<4)$/
+FG	video.h	/^#define	FG(x)	(x)$/
+Mwot	wot.c	/^main(argc,argv)$/
+Tolower	wot.h	/^#define		Tolower(c)	(isupper(c)?tolower(c):c)$/
+__gascii	../../unibase/util/exception.c	/^__gascii(a,g)$/
+add	wot.c	/^add()$/
+addkeys	key.c	/^addkeys(xtype,data,fno)$/
+addrecord	file.c	/^addrecord()$/
+bsize	../../unibase/btree/btio.c	/^#define bsize(a)	(sizeof(*BB))$/
+bt_add	../../unibase/btree/btadd.c	/^bt_add(b,ky,size)$/
+bt_adjust	../../unibase/btree/btthis.c	/^bt_adjust(b)$/
+bt_alloc	../../unibase/btree/btadd.c	/^bt_alloc(b)$/
+bt_chp	../../unibase/btree/btio.c	/^bt_chp(b)$/
+bt_close	../../unibase/btree/btio.c	/^bt_close(b)$/
+bt_creat	../../unibase/btree/btcreat.c	/^bt_creat(name,cmp)$/
+bt_delete	../../unibase/btree/btdel.c	/^bt_delete(b)$/
+bt_find	../../unibase/btree/btfind.c	/^bt_find(b,key,size)$/
+bt_free	../../unibase/btree/btdel.c	/^bt_free(b,bn)$/
+bt_inorder	../../unibase/btree/btdb.c	/^bt_inorder(b,blk,lev,dspla)$/
+bt_lock	../../unibase/btree/btio.c	/^bt_lock(b)$/
+bt_merge	../../unibase/btree/btdel.c	/^bt_merge(b,node,lr)$/
+bt_next	../../unibase/btree/btnext.c	/^bt_next(b)$/
+bt_open	../../unibase/btree/btio.c	/^bt_open(name,cmp)$/
+bt_prev	../../unibase/btree/btprev.c	/^bt_prev(b)$/
+bt_read	../../unibase/btree/btio.c	/^bt_read(b,bn)$/
+bt_search	../../unibase/btree/btfind.c	/^bt_search(b,key,ptr)$/
+bt_sibling	../../unibase/btree/btfind.c	/^bt_sibling(b,child)$/
+bt_stack	../../unibase/btree/btdb.c	/^bt_stack(b)$/
+bt_struct	../../unibase/btree/btdb.c	/^bt_struct(b,dspla)$/
+bt_this	../../unibase/btree/btthis.c	/^bt_this(b,key)$/
+bt_ulock	../../unibase/btree/btio.c	/^bt_ulock(b)$/
+bt_write	../../unibase/btree/btio.c	/^bt_write(b,bn)$/
+btmatch	key.c	/^btmatch(i,j)$/
+change	util.c	/^change()$/
+changerec	wot.c	/^changerec()$/
+checkrecord	find.c	/^checkrecord(r)$/
+class	../../unibase/h/unibase.h	/^#define	class(c,n)	((c<<8)+n)$/
+closep	print.c	/^closep(fd)$/
+clrlock	../../unibase/util/lock.c	/^clrlock(lok)$/
+cmp	../../unibase/util/cmp.c	/^cmp(a,b,size)$/
+command	wot.c	/^command()$/
+copy	../../unibase/util/copy.c	/^copy(to,from,size)$/
+db_init	../../unibase/util/db.c	/^db_init()$/
+deleterec	wot.c	/^deleterec()$/
+diag	diag.c	/^diag(s,a,b,c,d,e,f)$/
+duplicate	wot.c	/^duplicate()$/
+endsearch	find.c	/^endsearch()$/
+ex_group	../../unibase/util/exception.c	/^ex_group(g,p)$/
+findrec	find.c	/^findrec()		\/* Start a "find" *\/$/
+finish	util.c	/^finish()$/
+fisndxd	key.c	/^fisndxd(fp)$/
+flock	file.c	/^flock()$/
+forgetrec	wot.c	/^forgetrec()$/
+freelock	../../unibase/h/unibase.h	/^#define	freelock(l)$/
+freer	file.c	/^freer()$/
+fulock	file.c	/^fulock()$/
+getfield	util.c	/^getfield(d)$/
+getform	print.c	/^getform(ff)$/
+getmask	../../unibase/util/getmask.c	/^getmask(l,n)$/
+hbsize	../../unibase/btree/btio.c	/^#define hbsize(a)	bsize(a)$/
+help	util.c	/^help(s)$/
+indexdefault	util.c	/^indexdefault()$/
+init	util.c	/^init()$/
+interrupt	util.c	/^interrupt()$/
+isspace	print.c	/^#define	isspace(c)	((c) == ' ' || (c) == '\\t')$/
+keyop	key.c	/^keyop(op, data, fno)$/
+keyops	key.c	/^keyops(op, xtype, data, fno)$/
+loadscr	load.c	/^loadscr(p)$/
+match	key.c	/^match(xtype,val,pat)$/
+mkfname	../../unibase/util/mkfname.c	/^mkfname(name,dir,suffix)$/
+mkkey	key.c	/^mkkey(outk,str,fld)$/
+mklock	../../unibase/util/lock.c	/^mklock(lok,name,fd)$/
+mksrchk	find.c	/^mksrchk(str,fld)$/
+mv_cur	video.c	/^mv_cur(y, x)$/
+mvaddnstr	video.c	/^mvaddnstr(y, x, s, n)$/
+mvaddstr	video.c	/^mvaddstr(y, x, s)$/
+nextrec	find.c	/^nextrec(forw)$/
+numkeys	key.c	/^numkeys(xtype,data)$/
+opendb	load.c	/^opendb(p)$/
+openp	print.c	/^openp()$/
+packrecord	file.c	/^packrecord()$/
+pfile	print.c	/^pfile(file)$/
+pform	print.c	/^pform()$/
+printch	print.c	/^printch(lp,c)$/
+printline	print.c	/^printline()$/
+printsel	print.c	/^printsel()$/
+raise	../../unibase/util/exception.c	/^raise(c,s)$/
+readrecord	file.c	/^readrecord(r)$/
+readscr	readscr.c	/^readscr(p)$/
+refresh	video.c	/^refresh()$/
+remkeys	key.c	/^remkeys(xtype,data,fno)$/
+rtext	video.c	/^rtext(y, x, size, type, data)$/
+savulock	file.c	/^savulock()$/
+select	find.c	/^select()$/
+set_add	../../unibase/h/sets.h	/^#define	set_add(S,E)	((set_in(S,E) ? 0 : ++*(S)),\\/
+set_cnt	../../unibase/h/sets.h	/^#define	set_cnt(S)	(*(S))$/
+set_def	../../unibase/h/sets.h	/^#define	set_def(S,N)	unsigned short S[(N + 2*BPUS /
+set_del	../../unibase/h/sets.h	/^#define	set_del(S,E)	((set_in(S,E) ? --*(S) : 0),\\/
+set_empty	../../unibase/h/sets.h	/^#define	set_empty(S)	_setempty(S,setsiz(S))$/
+set_in	../../unibase/h/sets.h	/^#define	set_in(S,E)	(((S)[(E)\/BPUS +1] >> ((E) % B/
+set_inter	../../unibase/h/sets.h	/^#define	set_inter(S,T,U) _setinter(S,T,U,set_siz(S/
+set_siz	../../unibase/h/sets.h	/^#define	set_siz(S)	(sizeof(S) * BPSO - BPUS)$/
+set_union	../../unibase/h/sets.h	/^#define	set_union(S,T,U) _setunion(S,T,U,set_siz(S/
+set_zero	../../unibase/h/sets.h	/^#define	set_zero(S)	_setzero(S,setsiz(S))$/
+setlock	../../unibase/util/lock.c	/^setlock(lok)$/
+setoption	wot.c	/^setoption(op)$/
+sfill	video.c	/^sfill(y, x, n, c)$/
+showfield	util.c	/^showfield(i)$/
+showindex	util.c	/^showindex(d)$/
+showrec	util.c	/^showrec()$/
+showtext	util.c	/^showtext()$/
+smatch	key.c	/^smatch(val,pat)$/
+soundex	key.c	/^soundex(s)$/
+startsearch	find.c	/^startsearch(m)$/
+strassgn	../../unibase/h/unibase.h	/^#define	strassgn(to,from) (to = from)		\/* for smar/
+tab	../../unibase/btree/btdb.c	/^tab(n)$/
+updindex	file.c	/^updindex(dodel)$/
+updrec	file.c	/^updrec()$/
+vitem	../../unibase/h/var.h	/^#define	vitem(i,p,t)	(*(i) = *(t *)(p))	\/* No alig/
+vl_addrec	../../unibase/vbl/vladdrec.c	/^vl_addrec(v,data,size)$/
+vl_alloc	../../unibase/vbl/vlalloc.c	/^vl_alloc(v,size,vl)$/
+vl_chp	../../unibase/vbl/vllget.c	/^vl_chp(v)$/
+vl_clicks	../../unibase/vbl/vlalloc.c	/^vl_clicks(v,s)$/
+vl_close	../../unibase/vbl/vlclose.c	/^vl_close(v)$/
+vl_creat	../../unibase/vbl/vlcreat.c	/^vl_creat(name,minsiz)$/
+vl_free	../../unibase/vbl/vlfree.c	/^vl_free(v,vl)$/
+vl_getatab	../../unibase/vbl/vlatab.c	/^vl_getatab(v,fadr)$/
+vl_lget	../../unibase/vbl/vllget.c	/^vl_lget(v,vl,l)$/
+vl_lock	../../unibase/vbl/vllock.c	/^vl_lock(v)$/
+vl_lput	../../unibase/vbl/vllget.c	/^vl_lput(v,vl,la)$/
+vl_open	../../unibase/vbl/vlopen.c	/^vl_open(name)$/
+vl_putatab	../../unibase/vbl/vlatab.c	/^vl_putatab()$/
+vl_read	../../unibase/vbl/vlread.c	/^vl_read(v,l,d,max)$/
+vl_trunc	../../unibase/vbl/vltrunc.c	/^vl_trunc(v,l)$/
+vl_ulock	../../unibase/vbl/vllock.c	/^vl_ulock(v)$/
+vl_use	../../unibase/vbl/vluse.c	/^vl_use(v,used,total)$/
+vl_write	../../unibase/vbl/vlwrite.c	/^vl_write(v,l,data,size)$/
+vnext	../../unibase/h/var.h	/^#define	vnext(p,t)	((p)+=sizeof(t))$/
+voffs	../../unibase/h/var.h	/^#define	voffs(p1,p2)	((var *)(p1) - (var *)(p2))$/
+voitem	../../unibase/h/var.h	/^#define	voitem(i,p,t,o)	vitem(i,p+o,t)$/
+word	key.c	/^word(p,min)$/
+writerecord	file.c	/^writerecord()$/

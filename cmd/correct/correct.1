@@ -1,0 +1,135 @@
+.\" $Header: correct.1,v 1.2 87/09/15 11:32:58 cjh Exp $
+.TH CORRECT 1 "" "" HP-UX
+.ad b
+.SH NAME
+correct, spell \- find and correct spelling errors
+.SH SYNOPSIS
+.B correct
+[ files ]
+.PP
+.B spell
+[ files ]
+.SH DESCRIPTION
+.TP
+.I Spell
+examines the named
+.I files
+looking for words that do not appear in its spelling list
+and prints them, one per line.
+If no
+.I files
+are named,
+text is read from the standard input.
+Incorrect words will appear each time they are seen, use
+.I
+sort -u
+to remove duplicates.
+.TP
+.I Correct
+examines the named
+.I files
+looking for words that do not appear in its spelling list,
+and for each word,
+.I correct
+gropes for words which are spelt similarly.
+The incorrect word is printed with some preceding words, then
+the suggested corrections are listed,
+each preceded by a number,
+then
+.I correct
+prompts for one of the actions listed below.
+
+At the end of each file,
+if any corrections were made,
+.I correct
+will request whether to replace the original file.
+If confirmation is received,
+the original file is renamed to a file in the same directory with
+.I .B
+prepended to its name,
+and the changed file is installed.
+
+If an interrupt is received at any time,
+the file being corrected will be unchanged.
+
+If either standard input or standard output are redirected,
+correct functions as
+.I spell.
+If both standard input and standard output are redirected,
+correct assumes it was called from the ! operator in
+.I vi,
+and 
+corrects the text from standard input to standard output.
+To interact with the user, it opens /dev/tty.
+
+.I vi
+does not redraw the screen after calling
+.I correct
+in this mode.
+You must type ^L or ^R to redraw the screen on leaving
+.I correct.
+
+.I Correct
+ignores most
+.IR TeX ,
+.IR troff ,
+.IR tbl (1),
+and
+.I eqn
+constructions.
+.bp
+.SS $DICTIONARY
+The environment variable DICTIONARY may be used
+to specify other dictionaries to be
+read before starting the
+.I spell
+or
+.I correct
+run.
+Dictionary files should contain exactly one word per line,
+and may be edited with a normal text editor.
+Filenames in $DICTIONARY should be separated by white space.
+
+.SS Actions
+These actions are allowable from the
+.I correct
+prompt:
+.TP 15
+.B <Number>
+Replace the word with the suggested replacement word numbered.
+.TP
+.B <Eof>
+An end-of-file character (usually ^D) will quit the correction run
+for the current file, optionally committing any changes already made.
+.TP
+.B <words>
+Replace the word with the words typed.
+These words will be checked as if they had appeared in the original file.
+.TP
+.B <Return>
+Allow the word this time only.
+If the word occurs later in the same file
+it will still be regarded as erroneous.
+.TP
+.B <Tab>
+Delete the word.
+Following white space will also be deleted.
+.TP
+.B .
+Allow the word for this run only.
+If the word occurs later in the same file or in a subsequent file
+it will be passed over as correct,
+however the word will not be added to any dictionary.
+.TP
+.B ,
+Add the word to the user's personal dictionary.
+For this user, the word will henceforth be allowed.
+A user's personal dictionary is the file
+.IR $HOME/.correct.dict
+.TP
+.B +
+Request that the word be added to the system dictionary.
+On some systems, this will append the word to a system-wide log file
+which must be loaded into the dictionary.
+On other systems, the words will be sent by mail to a user
+who is able to add the files to the dictionary.

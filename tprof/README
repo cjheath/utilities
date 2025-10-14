@@ -1,0 +1,146 @@
+TPROF - A real time profiler.
+
+Clifford Heath, Open Software Associates Limited.
+
+Introduction
+
+tprof is a real-time profiler similar in application to gprof, but based
+on actual elapsed times instead of CPU times.  tprof also profiles memory
+allocation, since real systems subject to virtual memory pressure are
+performance constrained in areas that use large amounts of memory.  The
+method used produces useful and accurate results even when only parts of
+a system are profiled.  These characteristics make it especially suitable
+for use in situations when a program's I/O or system's virtual memory
+behaviour causes the program to block frequently.  Such time is not
+measured by the traditional CPU profiling tools prof and gprof.  tprof
+measures actual times, rather than making a statistical guess like prof
+and gprof.
+
+Compiling for profiling
+
+tprof is used by compiling with your compiler's normal gprof options, and
+linking with the tprof library "libtmon.a" - the link command line must
+include the gprof options or the non-profiling C startup code will be
+loaded.  Upon program exit, the file "tmon.out" is dropped in the program's
+working directory.
+
+Because tprof does not account for time it spends accumulating data, it is
+preferable not to compile an entire system with profiling turned on at
+once - particularly not quick functions that are called a large number of
+times - otherwise the total run time will be extended and the results
+skewed.  It is always a good idea to profile "main" so you get total
+elapsed time and so other functions all have a profiled parent.
+Individual functions below that that are thought to be responsible for
+significant cost should be selected manually.  Note that a function does
+not need to spend much time itself to be responsible for other functions
+spending time - in fact, the goal of profiling is often to identify such
+functions.
+
+Synopsis
+
+tprof has various options to control output format and sorting:
+
+	tprof [options] <progfile> [ tmon.out ]
+
+<progfile> is the executable program file.
+tmon.out is the default data file used, or you can name another file.
+
+Options:
+	-h	- Omit the headings (useful for postprocessing output)
+	-f	- Run the output through c++filt
+	-m	- Produce a memory profile instead of a time profile.
+	+0	- Don't sort (first line will be first function to return)
+	+1 +2 +3 +4 +5 +6 +7
+		- Sort the data on numeric column
+	+n	- Sort on name in dictionary order
+
+tprof accumulates time spent by each function as its total time, and also
+adds it to the child time of the closest enclosing profiled function (the
+"parent" function, not necessarily the direct caller).  Recursive calls
+don't cause double counting.
+
+tprof does not yet produce separate timings for each child of a parent
+(gprof produces separate call counts and allots timings proportionate to
+number of calls).  If and when it does, these timings will be actual
+rather than statistical.
+
+The time profile output from tprof is in the form:
+
+calls   total           self            child           name
+4       3.995444        3.995444        0.000000        <procedure1>
+1       4.995549        1.000105        3.995444        <procedure2>
+
+The default sort column is the total time.
+
+The memory profile output is of the form:
+
+Number of Allocs:	      19
+Total allocated:	   15248
+Total Freed:		     912
+Peak Usage:		   14336
+
+  calls unfreed    peak      #mallocs	       bytes
+		  delta   total   child   total   child
+
+      1   14336   14336      19      18   15248   14736  main
+      6    5120    4608       5       0    5120       0  <procedure2>
+
+The columns contain:
+ 1) the number of calls to the function
+ 2) the total of the bytes allocated minus the total freed by this function
+ 3) The maximum increase in peak memory usage produced by any call
+ 4) The total number of calls to the allocator
+ 5) The number of allocator calls by children of this function
+ 6) The total number of bytes allocated by this function
+ 7) The number of bytes allocated by children of this function
+
+The default sort column is "unfreed".
+
+Timer Considerations
+
+tprof uses the system's "gettimeofday" call to measure time.  This
+announces timings in microseconds, but the actual granularity provided
+depends on the internal system timer resolution.  Linux timings on Intel
+machines provide 4-5 microsecond level resolution, but most operating
+systems only provide 10 millisecond (scheduling clock) granularity.  The
+effect of this is that some calls to a given function will appear to take
+zero time (because the clock didn't tick), while others will take one or
+more time quanta.  If the execution runs for long enough such that the
+same execution paths are followed many times, this should average out, but
+certain effects will still be noticable.  For example, a function called
+immediately after a read on a slow device will generally begin at the
+start of a clock tick.  If it's a quick function (less than one tick), it
+will never appear to accumulate any time.  The only solution to this
+problem is to get a better timer resolution - this can usually only be
+achieved by modifying the operating system kernel or adding a device
+driver.  Intel PC hardware has several timer devices, of which often only
+one is used - the others are potentially available for use as a
+fine-grained timer.  In some machines, new timer hardware will be needed.
+
+Memory Allocator Hooks
+
+The memory profiler works by exporting the symbols "malloc", "free",
+"calloc" and "realloc" and calling __libc_malloc etc from the C library.
+This works on Linux, but for other systems tprof will need its own
+allocator.
+
+Limits
+
+tprof does not compensate for the time spent making measurements - this
+is on the short list of required enhancements.
+
+tprof duplicates the call stack of the profiled functions in a static
+array.  If profiled functions recurse deeper than the default maximum
+depth of 1024 nested calls, the time spent in deeper routines will all be
+allotted to the deepest profiled function.  A simple compile-time constant
+enables changing this limit - look for FUNCSTACKDEPTH in tmon.c.  tprof
+also allocates a fixed size table for the functions profiled.  The size of
+this table is computed by dividing the total object code size n bytes by a
+factor, FUNCDENSITY, which defaults to 128.  This should be ample, but may
+be changed similarly.  If it overflows, the program will write "HASHTABLE
+OVERFLOW" onto the standard error output, and will exit immediately.
+
+Credits
+
+Thanks to Victor Veres for adding the memory profiler and correcting the
+double-counting in recursive functions.

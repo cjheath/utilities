@@ -1,0 +1,17 @@
+.ND
+.TH BT_LOCK BTREE
+.SH NAME
+bt_lock
+.SH SYNOPSIS
+.B bt_lock(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Locks the index for exclusive access.
+This must be used before any inquiry or deletion can be done,
+and for speed reasons should precede any batch of updates.
+This takes a long time on some systems because of the primitive
+locking primitives provided.
+It is not an error to lock a locked index,
+the result is multiply locked and must be multiply unlocked.

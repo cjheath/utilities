@@ -1,0 +1,12 @@
+.ND
+.TH VL_CLOSE VBL
+.SH NAME
+vl_close
+.SH SYNOPSIS
+.B vl_close(v)
+.br
+.B VFILE   *v;
+.br
+.SH DESCRIPTION
+.PP
+Unlock and close the VFILE.

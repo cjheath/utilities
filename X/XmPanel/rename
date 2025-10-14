@@ -1,0 +1,8 @@
+#! /usr/local/bin/perl
+while (<>) {
+	s/Form/Panel/g;
+	s/\bFORM\b/PANEL/g;
+	s/\bform/panel/g;
+
+	print "$_";
+}

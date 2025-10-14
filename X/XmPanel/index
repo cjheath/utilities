@@ -1,0 +1,35 @@
+ANY              100 Form.c           #define ANY(x) (NE(att[LEFT].x) || NE(att[RIGHT].x) || \
+AssignValue       93 Form.c           #define AssignValue(a, v) (really ? (a->value = (v)) : (a->tempValue = (v)))
+CalcEdgeValue   2046 Form.c           static void CalcEdgeValue (fw, w, size, border_width, which, really,
+CalcEdgeValues  1755 Form.c           static void CalcEdgeValues (w, really, instigator, inst_geometry,
+CalcFormSize     589 Form.c           static void CalcFormSize (fw, w, h)
+CalcFormSizeWithChange 541 Form.c           static Boolean CalcFormSizeWithChange (fw, w, h, c, g)
+ChangeIfNeeded  1157 Form.c           static Boolean ChangeIfNeeded (fw, w, desired)
+ChangeManaged   1027 Form.c           static void ChangeManaged (fw)
+CheckBottomBase 1884 Form.c           static float CheckBottomBase(sibling, opposite)
+CheckConstraints1531 Form.c           static void CheckConstraints (w)
+CheckRightBase  1965 Form.c           static float CheckRightBase(sibling, opposite)
+CheckSizeRequest 629 Form.c           static XtGeometryResult CheckSizeRequest (w)
+ClassPartInitialize 440 Form.c           static void ClassPartInitialize(wc)
+ComputeAttachment2404 Form.c           static void ComputeAttachment(w, size, border_width, which, really,
+ConstraintInitialize1479 Form.c           static void ConstraintInitialize (req, new)
+ConstraintSetValues1362 Form.c           static Boolean ConstraintSetValues (old, ref, new)
+DeleteChild     1203 Form.c           static void DeleteChild (child)
+GeometryManager  648 Form.c           static XtGeometryResult GeometryManager (w, desired, allowed)
+GetFormConstraint  95 Form.c           #define GetFormConstraint(w) \
+GetFormOffset   2468 Form.c           static int GetFormOffset (fw, which, a)
+Initialize      1439 Form.c           static void Initialize (req, new)
+NE                98 Form.c           #define NE(x) (oldc->x != newc->x)
+PlaceChildren    956 Form.c           static void PlaceChildren (fw, w, h, instigator, inst_geometry)
+QueryGeometry    770 Form.c           static XtGeometryResult QueryGeometry(fw, req, ret)
+Realize          918 Form.c           static void Realize(fw, m, a)
+Redisplay        931 Form.c           static void Redisplay(fw, event, region)
+Resize           879 Form.c           static void Resize (fw)
+SetValues       1258 Form.c           static Boolean SetValues (old, req, new)
+SetValuesAlmost 1324 Form.c           static void SetValuesAlmost(old, new, req, rep)
+SortChildren    1634 Form.c           static void SortChildren (fw)
+SyncEdges        458 Form.c           static void SyncEdges(fw, last_child, form_width, form_height,
+Value             91 Form.c           #define Value(a) (really ? (a)->value : (a)->tempValue)
+XmCreateForm    2539 Form.c           Widget XmCreateForm (parent, name, arglist, argcount)
+XmCreateFormDialog2563 Form.c           Widget XmCreateFormDialog (parent, name, arglist, argcount)
+externaldef      352 Form.c           externaldef(xmformclassrec) XmFormClassRec xmFormClassRec =

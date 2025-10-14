@@ -1,0 +1,94 @@
+.TH CLC 1 "1 June 1988"
+.UC 4
+.SH NAME
+clc \- comment line counter
+.SH SYNOPSIS
+.br
+\fBclc\f1 [ options ] \fBfiles\f1
+.SH "HP-UX COMPATIBILITY"
+For HP internal use only.
+.SH DESCRIPTION
+\fIClc\f1
+is a comment line counter of program source code.
+Arguments whose names end with \fB.c\f1 are taken to be C source programs.
+Arguments whose names end with \fB.C\f1 are taken to be C++ source programs.
+Arguments whose names end with \fB.h\f1 are taken to be C or C++ header files.
+Arguments whose names end with \fB.p\f1 are taken to be Pascal source programs.
+Both valid comment delimiters of \fB(* *)\f1 and \fB{ }\f1 are used for
+Pascal source files. 
+Arguments whose names end with \fB.s\f1 are taken to be assembly code files.
+Arguments whose names end with \fB.sh\f1 are taken to be shell scripts.
+Arguments that end in or consist of a comma will be followed by a subtotal line.
+The file arguments are each scanned for blank lines,
+in line comments and line comments.
+Other comment delimiters are determined by the use of the options.
+
+The column headed `Blank Lines' indicates line not containing either
+useful (non pad) comment text or code.
+Use \fBgrep(1)\fR if you want lines containing nothing.
+.SH OPTIONS
+.in +4
+.ti -4
+\fB\-o\fIdelimiter\  \f1
+.br
+Specify comment opening delimiter.
+.ti -4
+\fB\-c\fIdelimiter\  \f1
+.br
+Specify comment closing delimiter, which may be a newline character.
+The opening and closing comment delimiters are ONLY used if the file
+is not one of the known types,
+or if the file is the standard input (denoted by the filename `-').
+It is possible to specify a file type for the standard input by using the
+appropriate suffix, as in the filenames `-.c' and `-.p'.
+.ti -4
+\fB\-e\fIdelimiter\  \f1
+.br
+Specify delimiter for a comment reaching to the end of line.
+This comment delimiter is ONLY used if the file
+is not one of the known types, or if the file is the standard input.
+Both -o/-c and -e may be in effect at the same time.
+
+.fi
+.ti -4
+\fB\-p\fI\  \f1
+.br
+Count unpadded lines in comments.
+This is often useful for finding comments that are really lines of code
+that have been commented out.
+If the first non white-space character on a line
+inside a multi-line comment is not one of the comment pad characters,
+the line is deemed to be unpadded comment.
+.ti -4
+\fB\-b\fIpadstr\  \f1
+.br
+Specify comment pad characters.
+The pad characters determine what is counted as useful comment text.
+White space characters should be included.
+The default pad characters are space, tab and asterisk.
+.ti -4
+\fB\-t\fI\  \f1
+.br
+Omit the headings.
+The two line heading and the lines of dashes around the totals line are
+omitted.
+.SH EXAMPLES
+.br
+The following example will count comment lines for a Pascal program using
+the old style of comment delimiters only.
+.in +4
+
+clc -o '(*' -c '*)' prog.p
+.fi
+.SH AUTHORS
+
+Clifford Heath,
+from an original by
+Keith Glennan.
+Useful ideas incorporated from Eddy Zwart.
+.SH BUGS
+The -b option does not function correctly.
+Long (> 2 chars) comment delimiters with repeated characters may not
+be correctly recognised if prefixed by a substring of the delimiter.
+Bound to be a few more we don't know about yet!
+Needs a -f option (count functions).

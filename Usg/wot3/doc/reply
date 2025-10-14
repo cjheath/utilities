@@ -1,0 +1,53 @@
+.pl 52v
+.nr LL -.3i
+.ND
+.PP
+In order to provide optimal service to you,
+we ask your co-operation in answering
+the questions below and mailing it back to us at
+.DSI
+Users Support Group,
+PO Box 162,
+Rosanna 3084,
+Victoria,
+Australia.
+.DE
+.PP
+We plan a range of integrated software.
+Please indicate the order of your preference
+for the software/modifications listed below:
+.RS
+[ ] Increased indexing powers for WOT.
+.br
+[ ] User-definable screens for WOT.
+.br
+[ ] Diary/Reminder system.
+.br
+[ ] Time planning.
+.br
+[ ] Project management.
+.br
+[ ] Job costing.
+.br
+[ ] Spreadsheet.
+.br
+[ ] Word processor.
+.RE
+.sp 2
+What did you think of this manual:
+.RS
+[ ] Readability  [1-5]
+.br
+[ ] Completeness [1-5]
+.br
+[ ] Accuracy     [1-5]
+.RE
+.sp 2
+What do you think of WOT:
+.RS
+[ ] Ease of use [1-5]
+.br
+[ ] Usefulness  [1-5]
+.RE
+.sp 2
+Other Comments ...

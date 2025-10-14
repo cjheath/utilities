@@ -1,0 +1,9 @@
+gcc -I. -Wall -O3 -DHZ=100    -c adam7.c -o adam7.o
+gcc -I. -Wall -O3 -DHZ=100    -c main.c -o main.o
+gcc -I. -Wall -O3 -DHZ=100    -c mandel.c -o mandel.o
+gcc -I. -Wall -O3 -DHZ=100    -c hslmap.c -o hslmap.o
+gcc -I. -Wall -O3 -DHZ=100    -c hslrgb.c -o hslrgb.o
+gcc -I. -Wall -O3 -DHZ=100    -c log2.c -o log2.o
+gcc -I. -Wall -O3 -DHZ=100  -o mandel adam7.o main.o mandel.o hslmap.o hslrgb.o log2.o -L/usr/X11/lib -lX11 -lm
+6.30user 1.27system 0:07.59elapsed 99%CPU (0avgtext+0avgdata 0maxresident)k
+0inputs+0outputs (0major+0minor)pagefaults 0swaps

@@ -1,0 +1,21 @@
+.ND
+.TH VL_WRITE VBL
+.SH NAME
+vl_write
+.SH SYNOPSIS
+.B vl_write(v,l,data,size)
+.br
+.B VFILE   *v;
+.br
+.B link    l;
+.br
+.B var     *data;
+.br
+.B unsigned size;
+.br
+.SH DESCRIPTION
+.PP
+Rewrite the record whose link is "l",
+with "size" bytes of "data".
+If the record has changed size significantly,
+a re-allocation of space may occur.

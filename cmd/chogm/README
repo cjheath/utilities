@@ -1,0 +1,51 @@
+Chogm v2 - Recursive descent combined super chown/chgrp/chmod command.
+===================================================================
+
+Chogm was originally written when the s840 release we had did not yet
+contain the CONTRIB chall command.  It has much greater functionality
+than the chall command - modes and umasks can be changed, and file names
+can be read from standard input (eg: find can be piped into chogm).
+Set-user-id files are also handled better by checking for lost or
+changed set-user-id information.  The -u (umask) option is very useful
+for tightening up or broadening permissions.
+
+Some testing has been done, but no formal QA;  if Murphy has anything to
+say on the subject I'm sure that someone will find some bugs.  Chogm
+seems to work well on the HP s300, s500 and s800 so far.  It has not yet
+been tested on any non-HP machines but should work anywhere that has
+System V chown semantics and a working ftw().  (An important portability
+issue is that it uses ftw(3) to descend the directory tree, hence to
+compile it you must have access to an ftw function call.  I'm not sure
+if anyone's done a public domain ftw() yet).  Naturally, user onus
+applies, no responsibility for chogm's behaviour is implied or
+represented by its release, so use it carefully.  Note: chogm should
+NEVER be made set-user-id root!
+
+Please play with it, use it, and let us know how you go and how much it
+gets used.  If you have any problems let us know, we'll try to help, if
+we can (no commitment is made).  Please send bug fixes directly to us,
+we will test them and release an official patch.
+
+See the man page for further information.  The Makefile is not really
+necessary, but is included for completeness.  If you have an HP9000/500
+you should use 'make s500' to compile rather than just 'make'.
+
+Futures - NFS/sym links:
+Chogm needs an option to control recursion across mount points, and
+maybe across symbolic links.  This is needed to avoid recursing into
+NFS land.  Workarounds are possible, specifically, by using some
+variation on 'find -print | chogm -'.  This fix is not possible
+without changing ftw.  This could be done by having a private copy of
+ftw (which would need to be a rewrite of ftw to keep public domain
+status).  The function called by ftw would check and prevent recursion
+somehow (preferably with a global rather than altering ftw's
+interpretation of the function's return value).
+
+Enjoy!
+Brian Coogan & Clifford Heath,
+Hewlett-Packard Australian Software Operation.
+
+UUCP:	hplabs!hpfcla!hpausla!{brian,cjh}
+ACSnet:	{brian,cjh}@hpausla.oz
+
+File Version: $Header: README,v 2.1 88/09/29 11:36:14 brian Exp $

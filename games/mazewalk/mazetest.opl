@@ -1,0 +1,100 @@
+/*
+ * Test OPL for a three-D view into a maze you can walk through
+ */
+module mazetest : mazewalk
+{
+	message	TestMsg();
+
+	class testbutton : toggleButton(Active := true;)
+	{
+		when OuiMsgSelect
+			OuiQueueMessage(Parent, TestMsg);
+	}
+	class testradio : radioButton()
+	{
+		when OuiMsgSelect
+			OuiQueueMessage(Parent, TestMsg);
+	}
+
+	instance f : form
+	{
+		instance m : MazeView;
+
+		instance p : panel(X := 1;)
+		{
+			var	Length : OuiIntegerT, initially 7;
+				LeftWall, RightWall :
+					array [0..7] of OuiBooleanT;
+				view : ViewT;
+
+			instance l0 : testbutton(X := 0; Y := 0; Label := "";);
+			instance d0 : testradio(X := 1;  Y := 0; Label := "";);
+			instance r0 : testbutton(X := 2; Y := 0; Label := "";);
+
+			instance l1 : testbutton(X := 0; Y := 1; Label := "";);
+			instance d1 : testradio(X := 1;  Y := 1; Label := "";);
+			instance r1 : testbutton(X := 2; Y := 1; Label := "";);
+
+			instance l2 : testbutton(X := 0; Y := 2; Label := "";);
+			instance d2 : testradio(X := 1;  Y := 2; Label := "";);
+			instance r2 : testbutton(X := 2; Y := 2; Label := "";);
+
+			instance l3 : testbutton(X := 0; Y := 3; Label := "";);
+			instance d3 : testradio(X := 1;  Y := 3; Label := "";);
+			instance r3 : testbutton(X := 2; Y := 3; Label := "";);
+
+			instance l4 : testbutton(X := 0; Y := 4; Label := "";);
+			instance d4 : testradio(X := 1;  Y := 4; Label := "";);
+			instance r4 : testbutton(X := 2; Y := 4; Label := "";);
+
+			instance l5 : testbutton(X := 0; Y := 5; Label := "";);
+			instance d5 : testradio(X := 1;  Y := 5; Label := "";);
+			instance r5 : testbutton(X := 2; Y := 5; Label := "";);
+
+			instance l6 : testbutton(X := 0; Y := 6; Label := "";);
+			instance d6 : testradio(X := 1;  Y := 6; Label := "";);
+			instance r6 : testbutton(X := 2; Y := 6; Label := "";);
+
+			instance l7 : testbutton(X := 0; Y := 7; Label := "";);
+			instance d7 : testradio(X := 1;  Y := 7; Label := "";);
+			instance r7 : testbutton(X := 2; Y := 7; Label := "";);
+
+			instance d8 : testradio(X := 1;  Y := 8; Label := "";);
+
+			when OuiMsgNewRadioButton
+			{
+				Length := Sender~p_Button.Y;
+				NewRadioButton();
+			}
+			when constructing
+				OuiQueueMessage(Self, TestMsg);
+			when TestMsg
+			{
+				LeftWall[0] := l0.Active;
+				RightWall[0] := r0.Active;
+				LeftWall[1] := l1.Active;
+				RightWall[1] := r1.Active;
+				LeftWall[2] := l2.Active;
+				RightWall[2] := r2.Active;
+				LeftWall[3] := l3.Active;
+				RightWall[3] := r3.Active;
+				LeftWall[4] := l4.Active;
+				RightWall[4] := r4.Active;
+				LeftWall[5] := l5.Active;
+				RightWall[5] := r5.Active;
+				LeftWall[6] := l6.Active;
+				RightWall[6] := r6.Active;
+				LeftWall[7] := l7.Active;
+				RightWall[7] := r7.Active;
+				OuiQueueMessage(
+					Parent,
+					Viewing,
+					view,
+					LeftWall,
+					RightWall,
+					Length
+				);
+			}
+		}
+	}
+}

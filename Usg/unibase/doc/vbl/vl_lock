@@ -1,0 +1,15 @@
+.ND
+.TH VL_LOCK VBL
+.SH NAME
+vl_lock
+.SH SYNOPSIS
+.B vl_lock(v)
+.br
+.B VFILE   *v;
+.br
+.SH DESCRIPTION
+.PP
+Lock a VFILE for exclusive use.
+This results in faster access for batch processing.
+It is not an error to lock a locked VFILE;
+the result is multiply locked and must be multiply unlocked.

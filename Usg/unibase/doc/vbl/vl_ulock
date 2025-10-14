@@ -1,0 +1,14 @@
+.ND
+.TH VL_ULOCK VBL
+.SH NAME
+vl_ulock
+.SH SYNOPSIS
+.B vl_ulock(v)
+.br
+.B VFILE   *v;
+.br
+.SH DESCRIPTION
+.PP
+Unlock a locked VFILE.
+The exception E_NLOCK will be raised if
+the VFILE was not locked.

@@ -1,0 +1,14 @@
+.ND
+.TH VL_OPEN VBL
+.SH NAME
+vl_open
+.SH SYNOPSIS
+.B VFILE *
+.br
+.B vl_open(name)
+.br
+.B char    *name;
+.br
+.SH DESCRIPTION
+.PP
+Open an existing VFILE.

@@ -1,0 +1,16 @@
+.ND
+.TH BT_NEXT BTREE
+.SH NAME
+bt_next
+.SH SYNOPSIS
+.B bt_next(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Move to the successor of the current key.
+If the current position was end-of-file,
+move to the first key in the index.
+No value is returned.
+The index must be locked,
+or the exception E_NLOCK will be raised.

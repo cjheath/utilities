@@ -1,0 +1,113 @@
+#!/usr/contrib/bin/play -fw1000
+
+# Spanish Flea, scripted by Clifford Heath.
+
+#    <music> is composed of notes (a, as, bf, b, c, cs, etc.), octaves
+#	(o1 - o5), and durations (tw,tdh,th,tdq,tq,tde,te,ts,r)
+
+# phrase 1
+te o3 d ef e
+# B flat
+tq f o4 d te d tq c
+# G
+tdh o3 b
+
+# phrase 2
+te o3 g gf f
+# C
+tq e o4 c te c o3 tq bf
+# F
+tdh a
+
+# phrase 3
+te o3 f e ef
+# B flat
+te d f bf tq g te bf o4 tq c
+# Not happy with this v.......v.....v yet
+te o3 f a o4 c o3 tq bf te o4 df tq ef
+# try this (not right either):
+#te o3 f a o4 c o3 tq a te o3 b tq o4 ef
+# F
+tdh o4 f
+
+# phrase 4
+te f f
+# B flat minor 6th (2/4 bar)
+te g f df c
+# B flat
+tq o3 bf o4 d te d tq c o3 tdh b
+
+# repeat phrase 2
+te o3 g gf f
+# C
+tq e o4 c te c o3 tq bf
+# F
+tdh a
+
+# repeat phrase 3
+te o3 f e ef
+# B flat
+te d f bf tq g te bf o4 tq c
+te o3 f a o4 c o3 tq bf te o4 df tq ef
+# F
+tdh o4 f
+
+# phrase 5
+te f f
+# B flat minor 6th (2/4 bar)
+te g f df c
+# B flat
+tq o3 bf te o4 d d o3 tq f o4 d
+tq o3 bf o4 d o3 f te f o4 d
+tq o3 bf te o4 d d o3 tq f o4 d o3 bf 
+
+# phrase 6
+tq o3 bf o4 c d
+# E flat (the two ef's shuld be tied)
+th o4 ef te ef ef f ef
+# A flat
+te o4 g tdq f te ef df c o3 bf
+tq af af te bf tq b tdh o4 c
+
+# phrase 7
+te o3 af g gf
+# D flat
+tq f te o4 df th df te df
+te ef tq df te f tq ef
+# F sharp
+tdh df o3 te b bf af
+tq gf gf te af tdq bf
+# F (2/4 bar)
+te a tdq bf
+# F (two c's should be tied)
+th o4 c te c o3 d ef e
+
+# repeat phrase 1
+# B flat
+tq f o4 d te d tq c
+# G
+tdh o3 b
+
+# repeat phrase 2
+te o3 g gf f
+# C
+tq e o4 c te c o3 tq bf
+# F
+tdh a
+
+# repeat phrase 3
+te o3 f e ef
+# B flat
+te d f bf tq g te bf o4 tq c
+te o3 f a o4 c o3 tq bf te o4 df tq ef
+# F
+tdh o4 f
+
+# repeat phrase 5
+te f f
+# B flat minor 6th (2/4 bar)
+te g f df c
+# B flat
+tq o3 bf te o4 d d o3 tq f o4 d
+tq o3 bf o4 d o3 f te f o4 d
+tq o3 bf te o4 d d o3 tq f o4 d o3 bf 

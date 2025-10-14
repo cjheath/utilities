@@ -1,0 +1,21 @@
+.ND
+.TH VL_EXCEPT VBL
+.SH NAME vl_except
+.SH DESCRIPTION
+Exception conditions
+.PP
+Several exceptions which may occur during the use of these
+routines require further explanation:
+.IP "E_NMAGIC" 9
+The file specified to vl_open was not a variable length record file.
+.IP "E_BADPTR" 9
+The VFILE pointer passed did not point to a VFILE structure.
+This is a programming error.
+.IP "E_BADARG" 9
+An attempt was made to make a record larger than
+the maximum of 512 times the allocation increment
+(See vl_creat).
+.IP "E_BADLNK" 9
+The record link specified never existed in this file.
+This exception may be caught to trap the end-of-file condition
+during sequential batch processing on a file.

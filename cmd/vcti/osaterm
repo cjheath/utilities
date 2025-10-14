@@ -1,0 +1,14 @@
+osaterm|OSA vcti multi-window package,
+	lines#24, cols#80,
+	am, xon, da, db,
+	cr=^M, ht=^I, bel=^G, clear=^L,
+	ind=^J, ri=^P^G,
+	cuu1=^P^A, cud1=^P^B, cuf1=^P^C, cub1=^H,
+	il1=^P, dl1=^P^M,
+#	Inverse=p3, half=p5, blink=p4, under=p2, lineset=p9
+	sgr=^P%p9%{2}%*%p2%+%{2}%*%p4%+%{2}%*%p5%+%{2}%*%p3%+%' '%+%c
+	cup=^P%p1%'@'%+%c%p2%'@'%+%c,
+	el=^P^E, ed=^P^F,
+	rmso=^P , smso=^P!,
+	kf1=^F1, kf2=^F2, kf3=^F3, kf4=^F4,
+	kf5=^F5, kf6=^F6, kf7=^F7, kf8=^F8,

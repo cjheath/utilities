@@ -1,0 +1,38 @@
+#    yearly  monthly every    nth    last    smtwtfs
+once	N	N	N	N	N	N	Once on Y/M/D
+yearly	Y	N	N	N	N	N	Yearly on M/D
+monthly	N	Y	N	N	N	N	Monthly on D
+
+weekly	N	N	Y	N	N	Y	Every WD since date
+nweekly	N	N	Y	Y	N	Y	Every nth WD since date
+lweekly	N	N	Y	N	Y	Y	Every last WD since date
+nlweekly N	N	Y	Y	Y	Y	Every nth last since d.
+
+eyearly	Y	N	Y	N	N	Y	Every WD in year
+nyearly	Y	N	Y	Y	N	Y	Every nth WD in year
+lyearly	Y	N	Y	N	Y	Y	Every last WD in year
+nlyearly Y	N	Y	Y	Y	Y	Every nth last in year
+
+emonthly N	Y	Y	N	N	Y	Every WD in month
+nmonthly N	Y	Y	Y	N	Y	Every nth WD in month
+lmonthly N	Y	Y	N	Y	Y	Every last WD in month
+nlmonthly N	Y	Y	Y	Y	Y	Every nth last in month
+
+#	Bad cases follow.
+
+#	Nth and last - this doesn't mean nth last.... Sigh.
+#bad_nl	X	N	Y	Y	Y	Y	Can't have nth and last.
+#bad_nl	N	X	Y	Y	Y	Y	Can't have nth and last.
+
+bad_ym	Y	Y	X	X	X	X	Yearly AND monthly?
+bad_ev	X	N	Y	X	X	N	Which days?
+bad_ev	N	X	Y	X	X	N	Which days?
+
+nevery	X	N	N	Y	N	X	nth without every
+nevery	N	X	N	Y	N	X	nth without every
+nevery	X	N	N	Y	Y	X	nth&last without every
+nevery	N	X	N	Y	Y	X	nth&last without every
+nevery	X	N	N	N	Y	X	last without every
+nevery	N	X	N	N	Y	X	last without every
+nevery	X	N	N	N	N	Y	Useless WD
+nevery	N	X	N	N	N	Y	Useless WD

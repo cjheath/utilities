@@ -1,0 +1,6 @@
+help
+highlight word
+clear screen
+no line wrap on suggestions
+right context
+single char activation

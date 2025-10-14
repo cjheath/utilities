@@ -1,0 +1,16 @@
+# echo '@@' # Cursor Move (0, 0)
+# echo '' # Up
+# echo '' # Down
+#! echo '^C' # Right
+# echo '' # Left
+# echo '' # Clear to eol
+# echo '' # Clear to end of display
+# echo '' # Insert Line
+# echo '' # Delete Line
+
+echo ' ' # Normal Video
+# echo '!' # Inverse Video
+# echo '"' # Half Intensity Video
+# echo '$' # Blink Video
+# echo '(' # Underlined
+# echo '0' # Linedrawing char set

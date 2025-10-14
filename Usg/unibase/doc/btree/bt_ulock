@@ -1,0 +1,16 @@
+.ND
+.TH BT_ULOCK BTREE
+.SH NAME
+bt_ulock
+.SH SYNOPSIS
+.B bt_ulock(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Unlocks the index.
+If the index was multiply locked,
+unlocking is not actually effected.
+The current position is lost when unlocking is effected.
+If the index was already unlocked,
+the exception E_NLOCK will be raised.

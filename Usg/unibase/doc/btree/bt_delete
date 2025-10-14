@@ -1,0 +1,17 @@
+.ND
+.TH BT_DELETE BTREE
+.SH NAME
+bt_delete
+.SH SYNOPSIS
+.B bt_delete(b)
+.br
+.B BTREE\ \ \ *b;
+.br
+.SH DESCRIPTION
+Delete the key value at the current position in the index.
+Returns 0 if the deletion failed because
+the current position was end-of-file,
+1 otherwise.
+The current position returns to end-of-file.
+The index must be locked,
+or the exception E_NLOCK will be raised.
